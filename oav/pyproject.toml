@@ -1,0 +1,18 @@
+[project]
+name = "aif-validators"
+version = "0.1.0"
+description = "Custom USD asset validation rules for the AIF pipeline"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = {text = "MIT"}
+dependencies = [
+    "numpy>=2.2.6",
+    "omniverse-asset-validator[usd]",
+]
+
+[project.scripts]
+validate = "aif_validators.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

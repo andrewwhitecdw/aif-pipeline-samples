@@ -1,0 +1,158 @@
+{
+  "_comment": "Config for toolbox_test.usdc, with applicable prim paths.",
+
+  "_joints": [
+    {
+      "_comment": "Revolute joint (hinge) - connects lid to toolbox body (default mode: custom attributes only)",
+      "path": "/World/Joints/joint_toolbox_lock_00",
+      "type": "revolute",
+      "body0": "/World/Geometry/lid_obj_01/lid_mesh_01",
+      "body1": "/World/Geometry/lock_00_obj_01/lock_00_mesh_01",
+      "axis": "Y",
+      "localPos0": [0.2257382, -0.124546014, 0.04442081],
+      "localPos1": [0, 0, 0],
+      "lower_limit": -80.0,
+      "upper_limit": 0.0,
+      "enabled": true
+    },
+    {
+      "_comment": "Revolute joint (hinge) - connects lid to toolbox body (default mode: custom attributes only)",
+      "path": "/World/Joints/joint_toolbox_lock_01",
+      "type": "revolute",
+      "body0": "/World/Geometry/lid_obj_01/lid_mesh_01",
+      "body1": "/World/Geometry/lock_01_obj_01/lock_01_mesh_01",
+      "axis": "Y",
+      "localPos0": [0.2257382, 0.12582678, 0.04442081],
+      "localPos1": [0, 0, 0],
+      "lower_limit": -80.0,
+      "upper_limit": 0.0,
+      "enabled": true
+    },
+    {
+      "_comment": "Revolute joint (hinge) - connects lid to toolbox body (default mode: custom attributes only)",
+      "path": "/World/Joints/joint_toolbox_handle",
+      "type": "revolute",
+      "body0": "/World/Geometry/lid_obj_01/lid_mesh_01",
+      "body1": "/World/Geometry/handle_obj_01/handle_mesh_01",
+      "axis": "Y",
+      "localPos0": [0.12063682, 0, 0.037030414],
+      "localPos1": [0, 0, 0],
+      "lower_limit": -85.0,
+      "upper_limit": 3.0,
+      "enabled": true
+    },
+    {
+      "_comment": "Revolute joint (hinge) - connects lid to toolbox body (default mode: custom attributes only)",
+      "path": "/World/Joints/joint_toolbox_lid",
+      "type": "revolute",
+      "body0": "/World/Geometry/box_obj_01/box_mesh_01",
+      "body1": "/World/Geometry/lid_obj_01/lid_mesh_01",
+      "axis": "Y",
+      "localPos0": [-0.12863185, 0, 0.1672879],
+      "localPos1": [0, 0, 0],
+      "lower_limit": -135.0,
+      "upper_limit": 0.0,
+      "enabled": true
+    }
+  ],
+
+  "/World/Geometry/lid_obj_01": {
+    "wikidata": {
+      "id": "Q1501161",
+      "label": "Toolbox",
+      "query": "Toolbox"
+    }
+  },
+
+  "/World/Geometry/lid_obj_01/lid_mesh_01": {
+    "collision": {
+      "approximation": "convexHull",
+      "enabled": true
+    },
+    "physics": {
+      "centerofmass": [0.1146591529250145, 0.0000034463428164599463, 0.019787363708019257],
+      "inertia": [0.016306107200877593, 0.0038025149273659526, 0.01945798596500273],
+      "mass": 0.7666185754246425
+    },
+    "wikidata": {
+      "id": "Q1501161",
+      "label": "Toolbox",
+      "query": "Toolbox"
+    }
+  },
+
+  "/World/Geometry/box_obj_01": {
+    "wikidata": {
+      "id": "Q1501161",
+      "label": "Toolbox",
+      "query": "Toolbox"
+    }
+  },
+
+  "/World/Geometry/box_obj_01/box_mesh_01": {
+    "collision": {
+      "approximation": "convexHull",
+      "enabled": true
+    },
+    "physics": {
+      "centerofmass": [-0.048729319125413895, -0.0000018494930600354564, 0.14335273206233978],
+      "inertia": [0.042153390115445145, 0.02041908522289202, 0.040532354930418256],
+      "mass": 1.3880289765424558
+    },
+    "wikidata": {
+      "id": "Q1501161",
+      "label": "Toolbox",
+      "query": "Toolbox"
+    }
+  },
+
+  "/World/Geometry/handle_obj_01": {
+    "wikidata": {
+      "id": "Q200266",
+      "label": "Handle",
+      "query": "Handle"
+    }
+    },
+
+  "/World/Geometry/handle_obj_01/handle_mesh_01": {
+        "collision": {
+      "approximation": "convexHull",
+      "enabled": true
+    },
+    "physics": {
+      "centerofmass": [0.0005832033313284345, 0.00016450542971867843, 0.00043694628548978433],
+      "inertia": [0.0005832033313284345, 0.00016450542971867843, 0.00043694628548978433],
+      "mass": 0.21641640235438903
+    },
+    "wikidata": {
+      "id": "Q200266",
+      "label": "Handle",
+      "query": "Handle"
+    }
+  },
+
+  "/World/Geometry/lock_??_obj_01": {
+    "wikidata": {
+      "id": "Q2477852",
+      "label": "Latch",
+      "query": "Latch"
+    }
+  },
+
+  "/World/Geometry/lock_??_obj_01/lock_??_mesh_01": {
+    "collision": {
+      "approximation": "convexHull",
+      "enabled": true
+    },
+    "physics": {
+      "centerofmass": [0.004526404198259115, -0.0008877327782101929, -0.03257888928055763],
+      "inertia": [0.00002360077447299144, 0.000014977175625627504, 0.00000912361199591385],
+      "mass": 0.021700762219979807
+    },
+    "wikidata": {
+      "id": "Q2477852",
+      "label": "Latch",
+      "query": "Latch"
+    }
+  }
+}

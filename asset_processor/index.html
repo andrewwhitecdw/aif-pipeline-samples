@@ -1,0 +1,1214 @@
+<!-- SPDX-FileCopyrightText: Copyright (c) 2024-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
+<!-- SPDX-License-Identifier: MIT -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIF Asset Processor</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function() {
+            var t = localStorage.getItem('aif-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+        function toggleTheme() {
+            var current = document.documentElement.getAttribute('data-theme') || 'dark';
+            var next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('aif-theme', next);
+        }
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><img src="icon.png" alt="" style="height: 1.4em; vertical-align: middle; margin-right: 0.3em; border-radius: 4px;">AIF Asset Processor</h1>
+                <p class="subtitle">Scene Optimizer preset management and USD asset processing</p>
+            </div>
+            <div class="header-actions">
+                <div id="serverStatus" class="server-status connected" title="Server connected">
+                    <span class="server-status-dot"></span>
+                    <span class="server-status-text">Connected</span>
+                </div>
+                <button type="button" class="theme-toggle" id="themeToggle" title="Toggle light/dark theme" onclick="toggleTheme()">
+                    <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Kit Version Selector (Global) - Collapsible -->
+        <div class="kit-selector-container" id="kitSelectorContainer">
+            <button type="button" class="kit-selector-collapsed-bar" id="kitSelectorCollapsedBar" aria-expanded="true" aria-controls="kitSelectorBody" title="Click to expand">
+                <span class="kit-selector-collapsed-icon" id="kitSelectorChevron">▼</span>
+                <span class="kit-selector-collapsed-label">Active Kit:</span>
+                <span class="kit-selector-collapsed-value" id="kitSelectorActiveSummary">Loading...</span>
+            </button>
+            <div class="kit-selector-body" id="kitSelectorBody">
+                <div class="kit-selector-header">
+                    <button type="button" class="kit-selector-collapse-btn" id="kitSelectorCollapseBtn" title="Collapse to thin bar">▲ Collapse</button>
+                    <h3>🎛️ Active Kit Version</h3>
+                    <span class="kit-selector-hint">Click a card to switch the active Kit config</span>
+                    <button type="button" class="btn btn-secondary btn-small kit-add-config-btn" onclick="openAddKitConfigModal()" title="Add a new config from a Kit install path">+ Add...</button>
+                </div>
+                <div id="kitVersionCards" class="kit-version-cards">
+                    <div class="kit-card-loading">Loading Kit configurations...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main row: mode nav (left) + work area (right) -->
+        <div class="main-app-row">
+            <!-- Mode selector - vertical sidebar -->
+            <nav class="mode-selector-container" aria-label="Application mode">
+                <div class="mode-cards">
+                    <div class="mode-card active" data-mode="convert" title="Convert CAD files to USD">
+                        <span class="mode-card-icon">🔄</span>
+                        <span class="mode-card-title">Convert</span>
+                        <span class="mode-card-desc">CAD to USD</span>
+                        <button class="mode-card-settings" onclick="openConversionSettings(); event.stopPropagation();" title="Edit Conversion Settings">⚙️</button>
+                        <a class="mode-card-help" href="https://nvidia-omniverse.github.io/aif-pipeline-samples/get-started/cad-to-usd-workflow.html#step-1-cad-conversion" target="_blank" rel="noopener" onclick="event.stopPropagation();" title="Open documentation">?</a>
+                    </div>
+                    <div class="mode-card" data-mode="preset-factory" title="Build and save Scene Optimizer presets">
+                        <span class="mode-card-icon">🏭</span>
+                        <span class="mode-card-title">Preset Factory</span>
+                        <span class="mode-card-desc">Build SO presets</span>
+                    </div>
+                    <div class="mode-card" data-mode="optimize" title="Run optimization on USD files">
+                        <span class="mode-card-icon">⚡</span>
+                        <span class="mode-card-title">Optimize</span>
+                        <span class="mode-card-desc">Scene Optimizer</span>
+                        <button class="mode-card-settings" onclick="openOptimizationSettings(); event.stopPropagation();" title="Edit Optimization Settings">⚙️</button>
+                        <a class="mode-card-help" href="https://nvidia-omniverse.github.io/aif-pipeline-samples/get-started/cad-to-usd-workflow.html#step-3-usd-optimization" target="_blank" rel="noopener" onclick="event.stopPropagation();" title="Open documentation">?</a>
+                    </div>
+                    <div class="mode-card" data-mode="validate" title="Validate USD assets">
+                        <span class="mode-card-icon">✅</span>
+                        <span class="mode-card-title">Validate</span>
+                        <span class="mode-card-desc">Kit & Omni</span>
+                        <button class="mode-card-settings" onclick="openValidationSettings(); event.stopPropagation();" title="Edit Validation Settings">⚙️</button>
+                        <a class="mode-card-help" href="https://nvidia-omniverse.github.io/aif-pipeline-samples/get-started/cad-to-usd-workflow.html#step-2-usd-validation" target="_blank" rel="noopener" onclick="event.stopPropagation();" title="Open documentation">?</a>
+                    </div>
+                    <div class="mode-card" data-mode="metadata" title="Create and apply AIF metadata">
+                        <span class="mode-card-icon">📋</span>
+                        <span class="mode-card-title">Metadata</span>
+                        <span class="mode-card-desc">Create, edit & apply</span>
+                        <a class="mode-card-help" href="https://nvidia-omniverse.github.io/aif-pipeline-samples/workflows/metadata.html" target="_blank" rel="noopener" onclick="event.stopPropagation();" title="Open documentation">?</a>
+                    </div>
+                    <div class="mode-cards-spacer"></div>
+                    <div class="mode-card" data-mode="run" title="Run full pipeline end to end">
+                        <span class="mode-card-icon">🚀</span>
+                        <span class="mode-card-title">Run</span>
+                        <span class="mode-card-desc">End to end</span>
+                        <a class="mode-card-help" href="https://nvidia-omniverse.github.io/aif-pipeline-samples/reference/cli.html#run" target="_blank" rel="noopener" onclick="event.stopPropagation();" title="Open documentation">?</a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Mode content - full vertical space -->
+            <div class="mode-content-container">
+            <!-- Mode 1: Preset Builder -->
+            <div id="preset-factory" class="mode-content">
+                <div class="region-panel preset-factory-region">
+                    <div class="region-panel-header">
+                        <h2>🎨 Preset Factory</h2>
+                        <span class="panel-hint">Build and save Scene Optimizer presets. Drag processors from the library into your preset.</span>
+                    </div>
+                    <div class="region-panel-content">
+                        <div class="mode-actions">
+                            <button type="button" class="btn btn-small kit-update-library-btn" id="kitUpdateLibraryBtn" onclick="triggerLibraryUpdate()" title="Update the processor library to match the active Kit config" disabled>🔄 Update Library</button>
+                            <button id="loadPresetBtn" class="btn btn-secondary">📂 Load Preset</button>
+                            <button id="savePresetBtn" class="btn btn-primary">💾 Save Preset</button>
+                            <button id="clearPresetBtn" class="btn btn-danger">🗑️ Clear</button>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="main-content">
+            <!-- Processor Library Sidebar -->
+            <aside class="library-panel">
+                <div class="panel-header">
+                    <h2>📚 Processor Library</h2>
+                    <input type="text" id="searchProcessors" class="search-input" placeholder="Search processors...">
+                </div>
+
+                <div class="category-filter">
+                    <button class="filter-btn active" data-category="all">All</button>
+                </div>
+
+                <div id="libraryContent" class="library-content">
+                    <!-- Processor cards will be dynamically inserted here -->
+                </div>
+            </aside>
+
+            <!-- Drag handle between library and preset -->
+            <div class="panel-resize-handle" id="libraryResizeHandle"></div>
+
+            <!-- Preset Builder Area -->
+            <main class="preset-panel">
+                <div class="panel-header">
+                    <h2>🎯 Your Preset</h2>
+                    <div class="preset-info">
+                        <span id="processorCount">0 processors</span>
+                    </div>
+                </div>
+
+                <div id="presetContent" class="preset-content">
+                    <div class="empty-state">
+                        <div class="empty-icon">🎨</div>
+                        <h3>Build Your Preset</h3>
+                        <p>Drag processors from the library to create your custom preset</p>
+                        <p class="hint">Processors will execute in the order they appear</p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Parameter Editor Panel -->
+            <aside class="editor-panel">
+                <div class="panel-header">
+                    <h2>⚙️ Parameters</h2>
+                    <button id="closeEditorBtn" class="btn-icon">✕</button>
+                </div>
+
+                <div id="editorContent" class="editor-content">
+                    <div class="empty-state">
+                        <div class="empty-icon">👈</div>
+                        <p>Select a processor to edit its parameters</p>
+                    </div>
+                </div>
+            </aside>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End preset-factory mode -->
+
+            <!-- Mode 2: Convert -->
+            <div id="convert" class="mode-content active">
+                <div class="region-panel convert-region">
+                    <div class="region-panel-header">
+                        <h2>🔄 Convert</h2>
+                        <span class="panel-hint">Convert CAD files to USD. Select input, output folder, and optional spec.</span>
+                        <button class="btn btn-secondary btn-small" onclick="openConversionSettings()">⚙️ Settings</button>
+                    </div>
+                    <div class="region-panel-content">
+                        <div class="convert-container">
+                        <div class="convert-section">
+                            <h3>Input CAD File/Folder</h3>
+                            <div class="path-input-group">
+                                <input type="text" id="convertInputPath" class="path-input" placeholder="Select CAD file or folder to convert...">
+                                <button class="btn btn-secondary" onclick="browseConvertInput()">📁 Browse</button>
+                            </div>
+                        </div>
+
+                        <div class="convert-section">
+                            <h3 id="convertOutputLabel">Output</h3>
+                            <div class="path-input-group">
+                                <input type="text" id="convertOutputPath" class="path-input" placeholder="Select output folder or file path...">
+                                <button class="btn btn-secondary" onclick="browseConvertOutput()">📁 Browse</button>
+                            </div>
+                            <div id="convertCustomFilenameRow" style="margin-top: 0.5rem; display: none;">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="convertCustomFilenameCheckbox" onchange="toggleConvertCustomFilename()">
+                                    <span id="convertCustomFilenameLabel">Specify custom output filename</span>
+                                </label>
+                                <input type="text" id="convertCustomFilenameInput" class="path-input" placeholder="my_asset.usd" disabled style="margin-top: 0.35rem;">
+                            </div>
+                            <div class="output-info" id="convertOutputInfo" style="display: none;">
+                                <span class="info-icon">ℹ️</span>
+                                <span id="convertOutputInfoText"></span>
+                            </div>
+                        </div>
+
+                        <div class="convert-section">
+                            <h3>Converter Spec <a class="section-help-link" href="https://nvidia-omniverse.github.io/aif-pipeline-samples/get-started/cad-to-usd-workflow.html#step-1-cad-conversion" target="_blank" rel="noopener" title="Open documentation">?</a></h3>
+                            <p class="section-desc">JSON file that controls CAD import options such as units, materials, and instancing.</p>
+                            <div class="path-input-group">
+                                <select id="convertSpecSelect" class="path-input" onchange="onConvertSpecSelectChange()">
+                                    <option value="">Auto (detected from input, or config.yaml fallback)</option>
+                                </select>
+                                <button class="btn btn-secondary" onclick="browseConvertSpec()">📄 Custom...</button>
+                            </div>
+                            <div class="field-hint" id="convertSpecHint">
+                                💡 Auto-detected from input file: .jt → jt_spec, .dgn → dgn_spec, .prt/.asm/.stp/.step/etc. → creo_spec (HOOPS). Falls back to config.yaml if the extension is not recognized.
+                            </div>
+                            <!-- Hidden field to hold the actual resolved path (for custom browse) -->
+                            <input type="hidden" id="convertSpecPath">
+                        </div>
+
+                        <div class="convert-section run-cancel-row">
+                            <button id="runConvertBtn" class="btn btn-primary btn-large" onclick="runConvert()">🔄 Run Conversion</button>
+                            <button id="cancelConvertBtn" class="btn btn-danger btn-large cancel-btn" onclick="cancelConvert()" style="display: none;">✕ Cancel</button>
+                        </div>
+
+                        <div class="convert-section" id="convertProgressSection" style="display: none;">
+                            <h3>Progress</h3>
+                            <div id="convertProgress" class="convert-progress">
+                                <div id="convertLog" class="convert-log"></div>
+                            </div>
+                        </div>
+
+                        <div class="convert-section" id="convertReportSection" style="display: none;">
+                            <h3>Conversion Report</h3>
+                            <div id="convertReport" class="convert-report"></div>
+                        </div>
+
+                        <div class="convert-section" id="convertKitLogSection" style="display: none;">
+                            <h3>📋 Kit Log</h3>
+                            <div id="convertKitLog" class="convert-progress kit-log-viewer"></div>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+            </div> <!-- End convert mode -->
+
+            <!-- Mode 3: Optimize -->
+            <div id="optimize" class="mode-content">
+                <div class="region-panel optimize-region">
+                    <div class="region-panel-header">
+                        <h2>⚡ Optimize</h2>
+                        <span class="panel-hint">Run Scene Optimizer on USD files. Select input, output, and preset.</span>
+                        <button class="btn btn-secondary btn-small" onclick="openOptimizationSettings()">⚙️ Settings</button>
+                    </div>
+                    <div class="region-panel-content">
+                        <div class="optimize-container">
+                        <div class="optimize-section">
+                            <h3>Input</h3>
+                            <div class="path-input-group">
+                                <input type="text" id="optimizeInputPath" class="path-input" placeholder="Select file or folder to optimize...">
+                                <button class="btn btn-secondary" onclick="browseOptimizeInput()">📁 Browse</button>
+                            </div>
+                        </div>
+
+                        <div class="optimize-section">
+                            <h3>Output</h3>
+                            <div class="path-input-group">
+                                <input type="text" id="optimizeOutputPath" class="path-input" placeholder="Select output folder...">
+                                <button class="btn btn-secondary" onclick="browseOptimizeOutput()">📁 Browse</button>
+                            </div>
+                            <div class="output-filename-section">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="customFilenameCheckbox" onchange="toggleCustomFilename()" disabled>
+                                    <span id="customFilenameLabel">Specify custom output filename</span>
+                                </label>
+                                <input type="text" id="customFilenameInput" class="path-input" placeholder="my_optimized_asset.usd" disabled>
+                            </div>
+                            <div class="output-info" id="outputInfo">
+                                <span class="info-icon">ℹ️</span>
+                                <span id="outputInfoText">Select an input to see output options</span>
+                            </div>
+                        </div>
+
+                        <div class="optimize-section">
+                            <h3>Preset</h3>
+                            <div class="path-input-group">
+                                <input type="text" id="optimizePresetPath" class="path-input" placeholder="Path to Scene Optimizer preset (.json)" oninput="evaluateOptimizeState(); saveOptimizeState()">
+                                <button class="btn btn-secondary" onclick="browseForPreset()">📁 Browse</button>
+                            </div>
+                        </div>
+
+                        <div class="optimize-section run-cancel-row">
+                            <button id="runOptimizeBtn" class="btn btn-primary btn-large" onclick="runOptimize()">🚀 Run Optimization</button>
+                            <button id="cancelOptimizeBtn" class="btn btn-danger btn-large cancel-btn" onclick="cancelOptimize()" style="display: none;">✕ Cancel</button>
+                        </div>
+
+                        <div class="optimize-section" id="optimizeProgressSection" style="display: none;">
+                            <h3>Progress</h3>
+                            <div id="optimizeProgress" class="optimize-progress">
+                                <div id="optimizeLog" class="optimize-log"></div>
+                            </div>
+                        </div>
+
+                        <div class="optimize-section" id="optimizeReportSection" style="display: none;">
+                            <h3>📋 Kit Log</h3>
+                            <div id="optimizeKitLog" class="convert-progress kit-log-viewer"></div>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+            </div> <!-- End optimize mode -->
+
+            <!-- Mode 4: Validate -->
+            <div id="validate" class="mode-content">
+                <div class="mode-layout validate-two-column">
+                    <!-- Kit Validation Section -->
+                    <div class="validation-panel">
+                        <div class="validation-panel-header">
+                            <h2>🔧 Kit Validation</h2>
+                            <span class="panel-hint">Uses Scene Optimizer validators via aif-pipeline</span>
+                            <button class="btn btn-secondary btn-small" onclick="openValidationSettings()">⚙️ Settings</button>
+                        </div>
+                        <div class="validation-panel-content">
+                            <div class="validate-section">
+                                <h3>Input USD File/Folder</h3>
+                                <div class="path-input-group">
+                                    <input type="text" id="validateInputPath" class="path-input" placeholder="Select USD file or folder to validate...">
+                                    <button class="btn btn-secondary" onclick="browseValidateInput()">📁 Browse</button>
+                                </div>
+                            </div>
+
+                            <div class="validate-section">
+                                <h3>Output Results Folder</h3>
+                                <div class="path-input-group">
+                                    <input type="text" id="validateOutputPath" class="path-input" placeholder="Select output folder for validation results...">
+                                    <button class="btn btn-secondary" onclick="browseValidateOutput()">📁 Browse</button>
+                                </div>
+                            </div>
+
+                            <div class="validate-section">
+                                <h3>Validation Options</h3>
+                                <div class="validate-options">
+                                    <div class="option-row">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="validateFix" onchange="toggleFixOutputSection()">
+                                            <span>Apply Fixes</span>
+                                        </label>
+                                        <span class="option-hint">Automatically fix validation errors where possible</span>
+                                        <span id="validateFixGlobalNotice" class="global-setting-notice" style="display: none;">
+                                            (enabled by default in config)
+                                        </span>
+                                    </div>
+                                    <div class="option-row">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="validateSkipExisting">
+                                            <span>Skip Already Validated</span>
+                                        </label>
+                                        <span class="option-hint">Skip files that already have validation results</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="validate-section" id="validateFixOutputSection" style="display: none;">
+                                <h3>Output Folder for Fixed Assets (Optional)</h3>
+                                <div class="path-input-group">
+                                    <input type="text" id="validateFixOutputPath" class="path-input" placeholder="Leave empty to modify files in-place...">
+                                    <button class="btn btn-secondary" onclick="browseValidateFixOutput()">📁 Browse</button>
+                                </div>
+                                <span class="option-hint">Leave empty to modify original files in-place, or specify a folder to save fixed copies</span>
+                            </div>
+
+                            <div class="validate-section run-cancel-row">
+                                <button id="runValidateBtn" class="btn btn-primary btn-large" onclick="runValidate()">✅ Run Kit Validation</button>
+                                <button id="cancelValidateBtn" class="btn btn-danger btn-large cancel-btn" onclick="cancelValidate()" style="display: none;">✕ Cancel</button>
+                            </div>
+
+                            <div class="validate-section" id="validateProgressSection" style="display: none;">
+                                <h3>Progress</h3>
+                                <div id="validateProgress" class="validate-progress">
+                                    <div id="validateLog" class="validate-log"></div>
+                                </div>
+                                <div class="validate-section" id="validateReportSection" style="display: none;">
+                                    <h3>Validation Report</h3>
+                                    <div id="validateReport" class="validate-report"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Omni Validation Section -->
+                    <div class="validation-panel">
+                        <div class="validation-panel-header">
+                            <h2>🔍 Omni Validation</h2>
+                            <span class="panel-hint">Validate an AIF Digital Twin against validation rules. Uses omni-asset-validator (standalone, no Kit required).</span>
+                        </div>
+                        <div class="validation-panel-content">
+                            <div class="settings-section">
+                                <h3>Asset to Validate</h3>
+                                <div class="setting-field">
+                                    <label for="oavInputPath">USD file or folder</label>
+                                    <div class="path-input-group">
+                                        <input type="text" id="oavInputPath" class="path-input" placeholder="Select a USD file or enter a path...">
+                                        <button class="btn btn-secondary" onclick="browseOavInput()">📁 Browse</button>
+                                    </div>
+                                    <small class="field-hint">Single .usd/.usda/.usdc/.usdz file or a directory to validate all USD assets</small>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3>Rule Category</h3>
+                                <div class="setting-field">
+                                    <label for="oavCategory">Category</label>
+                                    <select id="oavCategory" class="full-width" onchange="toggleOavRuleSelect()">
+                                        <option value="AIF" selected>AIF — Digital Twin rules (metadata, hierarchy, units, origin, mesh)</option>
+                                        <option value="">All rules — Every available rule</option>
+                                        <option value="Basic">Basic — Standard USD rules</option>
+                                        <option value="ARKit">ARKit — AR export rules</option>
+                                        <option value="Geometry">Geometry — Mesh validation</option>
+                                        <option value="Layout">Layout — Scene structure</option>
+                                    </select>
+                                    <small class="field-hint">AIF is recommended for validating AIF Digital Twins</small>
+                                </div>
+                                <div class="setting-field" id="oavRuleSection">
+                                    <label for="oavRule">Specific rule (optional)</label>
+                                    <select id="oavRule" class="full-width">
+                                        <option value="">All rules in category</option>
+                                        <optgroup label="AIF Rules">
+                                            <option value="AIFMetadataChecker">AIFMetadataChecker — AIF metadata requirements</option>
+                                            <option value="AIFHierarchyHasRootChecker">AIFHierarchyHasRootChecker — Single root prim</option>
+                                            <option value="AIFRootIsXformableChecker">AIFRootIsXformableChecker — Root is xformable</option>
+                                            <option value="AIFMetersPerUnitChecker">AIFMetersPerUnitChecker — metersPerUnit is 1.0</option>
+                                            <option value="AIFAssetAtOriginChecker">AIFAssetAtOriginChecker — Asset at origin</option>
+                                            <option value="AIFGeomShallBeMeshChecker">AIFGeomShallBeMeshChecker — All geometry is mesh</option>
+                                            <option value="UpAxisZChecker">UpAxisZChecker — Up axis is Z</option>
+                                        </optgroup>
+                                        <optgroup label="Standard Rules">
+                                            <option value="DefaultPrimChecker">DefaultPrimChecker — Stage has default prim</option>
+                                            <option value="ExtentsChecker">ExtentsChecker — Correct extent attributes</option>
+                                            <option value="NormalsValidChecker">NormalsValidChecker — Valid mesh normals</option>
+                                            <option value="NormalsExistChecker">NormalsExistChecker — Meshes have normals</option>
+                                            <option value="ValidateTopologyChecker">ValidateTopologyChecker — Valid mesh topology</option>
+                                            <option value="NormalsWindingsChecker">NormalsWindingsChecker — Consistent face windings</option>
+                                        </optgroup>
+                                    </select>
+                                    <small class="field-hint">Leave as “All rules in category” to run the full category (e.g. all AIF rules)</small>
+                                </div>
+                            </div>
+
+                            <div class="validate-section">
+                                <button id="runOavBtn" class="btn btn-primary btn-large" onclick="runOavValidate()">🔍 Run Omni Validation</button>
+                            </div>
+
+                            <div class="validate-section" id="oavProgressSection" style="display: none;">
+                                <h3>Results</h3>
+                                <div id="oavProgress" class="validate-progress">
+                                    <div id="oavLog" class="validate-log"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End validate mode -->
+
+            <!-- Mode: Run (End to End Pipeline) -->
+            <div id="run" class="mode-content">
+                <div class="region-panel run-region">
+                    <div class="region-panel-header">
+                        <h2>🚀 Run Pipeline</h2>
+                        <span class="panel-hint">Execute the full aif-pipeline: Convert → Optimize → Validate (end to end)</span>
+                    </div>
+                    <div class="region-panel-content">
+                        <div class="run-container">
+
+                        <div class="run-section">
+                            <h3>Input Directory (CAD Source)</h3>
+                            <div class="path-input-group">
+                                <input type="text" id="runInputPath" class="path-input" placeholder="Select folder containing CAD source files...">
+                                <button class="btn btn-secondary" onclick="browseRunInput()">📁 Browse</button>
+                            </div>
+                        </div>
+
+                        <div class="run-section">
+                            <h3>Output Directory</h3>
+                            <div class="path-input-group">
+                                <input type="text" id="runOutputPath" class="path-input" placeholder="Select base output folder (creates Converted/ and Optimized/ inside)...">
+                                <button class="btn btn-secondary" onclick="browseRunOutput()">📁 Browse</button>
+                            </div>
+                            <div class="field-hint">
+                                💡 The pipeline will create <strong>Converted/</strong> and <strong>Optimized/</strong> subdirectories here
+                            </div>
+                        </div>
+
+                        <div class="run-section">
+                            <h3>Converter Spec (Optional)</h3>
+                            <div class="path-input-group">
+                                <input type="text" id="runSpecPath" class="path-input" placeholder="Optional: Spec JSON file (uses config default if empty)">
+                                <button class="btn btn-secondary" onclick="browseRunSpec()">📄 Browse</button>
+                            </div>
+                            <div class="field-hint" id="runSpecHint">
+                                💡 Leave empty to use the spec defined in your config.yaml
+                            </div>
+                        </div>
+
+                        <div class="run-section">
+                            <h3>Optimization Preset (Optional)</h3>
+                            <div class="path-input-group">
+                                <input type="text" id="runPresetPath" class="path-input" placeholder="Optional: SO preset JSON file (uses config default if empty)">
+                                <button class="btn btn-secondary" onclick="browseRunPreset()">📄 Browse</button>
+                            </div>
+                            <div class="field-hint" id="runPresetHint">
+                                💡 Leave empty to use the preset defined in your config.yaml
+                            </div>
+                        </div>
+
+                        <div class="run-section">
+                            <h3>Steps</h3>
+                            <div class="run-steps-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="runStepConvert" checked>
+                                    <span>🔄 Convert</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="runStepOptimize" checked>
+                                    <span>⚡ Optimize</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="runStepValidate" checked>
+                                    <span>✅ Validate (OAV)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="run-section">
+                            <h3>Options</h3>
+                            <div class="run-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="runSkipExisting">
+                                    <span>Skip existing outputs</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="run-section run-cancel-row">
+                            <button id="runPipelineBtn" class="btn btn-primary btn-large" onclick="runPipeline()">🚀 Run Pipeline</button>
+                            <button id="cancelRunBtn" class="btn btn-danger btn-large cancel-btn" onclick="cancelRun()" style="display: none;">✕ Cancel</button>
+                        </div>
+
+                        <div class="run-section" id="runProgressSection" style="display: none;">
+                            <h3>Progress</h3>
+                            <div id="runProgress" class="run-progress">
+                                <div id="runLog" class="run-log"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                    </div>
+                </div>
+            </div> <!-- End run mode -->
+
+            <!-- Mode 5: Metadata -->
+            <div id="metadata" class="mode-content">
+                <div class="metadata-container metadata-three-col">
+                    <!-- Create Section -->
+                    <div class="metadata-panel">
+                        <div class="panel-header">
+                            <h2>📝 Create Template</h2>
+                        </div>
+                        <div class="metadata-section">
+                            <div class="metadata-field">
+                                <label>Equipment Type</label>
+                                <select id="metadataEquipmentType" class="metadata-select">
+                                    <option value="">Select equipment type...</option>
+                                    <option value="cdu">CDU - Coolant Distribution Unit</option>
+                                    <option value="crah">CRAH - Computer Room Air Handler</option>
+                                    <option value="ups">UPS - Uninterruptible Power Supply</option>
+                                    <option value="gb300_rack">GB300 Rack - NVIDIA DGX GB300</option>
+                                </select>
+                            </div>
+
+                            <div class="metadata-field">
+                                <label>Output File</label>
+                                <div class="path-input-group">
+                                    <input type="text" id="metadataCreateOutput" class="path-input" placeholder="Output path...">
+                                    <button class="btn btn-secondary" onclick="browseMetadataCreateOutput()">📁</button>
+                                </div>
+                            </div>
+
+                            <button id="createMetadataBtn" class="btn btn-primary btn-full" onclick="createMetadata()">📝 Create</button>
+
+                            <div id="createMetadataStatus" class="metadata-status" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Edit Section -->
+                    <div class="metadata-panel">
+                        <div class="panel-header">
+                            <h2>✏️ Edit Template</h2>
+                        </div>
+                        <div class="metadata-section">
+                            <div class="editor-file-display">
+                                <div class="file-icon">📄</div>
+                                <div class="file-info">
+                                    <span id="editorFileName" class="file-name">No file loaded</span>
+                                    <span id="editorFilePath" class="file-path"></span>
+                                </div>
+                            </div>
+
+                            <div class="edit-actions-stack">
+                                <button class="btn btn-secondary btn-full" onclick="loadMetadataFile()">📂 Load Existing File</button>
+                                <button class="btn btn-primary btn-full" onclick="openMetadataEditorModal()" id="editMetadataBtn" disabled>✏️ Edit Properties</button>
+                            </div>
+
+                            <div id="editorStatus" class="metadata-status" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Apply Section -->
+                    <div class="metadata-panel">
+                        <div class="panel-header">
+                            <h2>📥 Apply to USD</h2>
+                        </div>
+                        <div class="metadata-section">
+                            <div class="metadata-field">
+                                <label>Metadata JSON</label>
+                                <div class="path-input-group">
+                                    <input type="text" id="metadataApplyInput" class="path-input" placeholder="JSON file path...">
+                                    <button class="btn btn-secondary" onclick="browseMetadataApplyInput()">📁</button>
+                                </div>
+                                <button class="btn btn-link btn-sm" onclick="useEditorFileForApply()">↩ Use editor file</button>
+                            </div>
+
+                            <div class="metadata-field">
+                                <label>Output USD File</label>
+                                <div class="path-input-group">
+                                    <input type="text" id="metadataApplyOutput" class="path-input" placeholder="Output USDA path (e.g., Equipment_Properties.usda)...">
+                                    <button class="btn btn-secondary" onclick="browseMetadataApplyOutput()">📁</button>
+                                </div>
+                            </div>
+
+                            <div class="metadata-field">
+                                <label>Prim Name</label>
+                                <input type="text" id="metadataPrimName" class="path-input" placeholder="e.g., CDU_01">
+                            </div>
+
+                            <button id="applyMetadataBtn" class="btn btn-primary btn-full" onclick="applyMetadata()">📥 Apply</button>
+
+                            <div id="applyMetadataStatus" class="metadata-status" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End metadata mode -->
+
+        </div> <!-- End mode-content-container -->
+        </div> <!-- End main-app-row -->
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>AIF Asset Processor | Part of AIF Pipeline Samples</p>
+        </footer>
+
+    </div> <!-- End app-container -->
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="loadPresetInput" accept=".json" style="display: none;">
+    <input type="file" id="loadPythonInput" accept=".py" style="display: none;">
+    <input type="file" id="selectConfigInput" accept=".yaml,.yml" style="display: none;">
+    <input type="file" id="optimizeInputFile" style="display: none;">
+    <input type="file" id="optimizeOutputFile" style="display: none;" webkitdirectory directory>
+
+    <!-- Floating Update Log -->
+    <div id="floatingLog" class="floating-log" style="display: none;">
+        <div class="floating-log-header">
+            <span>🔄 Library Update Progress</span>
+            <button class="btn-icon" onclick="closeFloatingLog()">−</button>
+        </div>
+        <div id="floatingLogContent" class="floating-log-content"></div>
+    </div>
+
+    <!-- Update Library Modal -->
+    <div id="updateLibraryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔄 Update Processor Library</h2>
+                <button class="btn-icon modal-close" onclick="closeUpdateModal()">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <p class="modal-description">
+                    Update the processor library by extracting definitions directly from Kit.
+                    This will launch Kit in headless mode and query the Scene Optimizer API.
+                </p>
+
+                <div class="config-section">
+                    <h3>Configuration</h3>
+
+                    <div class="config-option">
+                        <label>
+                            <input type="radio" name="updateMethod" value="auto" checked>
+                            <strong>Auto-detect</strong> - Use default config location
+                        </label>
+                        <div class="config-details" id="autoConfigDetails">
+                            <small>Searching for config...</small>
+                        </div>
+                    </div>
+
+                    <div class="config-option">
+                        <label>
+                            <input type="radio" name="updateMethod" value="config">
+                            <strong>Config File</strong> - Browse to config.yaml
+                        </label>
+                        <div class="config-details">
+                            <button class="btn btn-secondary" id="browseConfigBtn">Browse...</button>
+                            <div id="selectedConfigPath"></div>
+                        </div>
+                    </div>
+
+                    <div class="config-option">
+                        <label>
+                            <input type="radio" name="updateMethod" value="kit">
+                            <strong>Kit Path</strong> - Direct path to Kit executable
+                        </label>
+                        <div class="config-details">
+                            <input type="text" id="kitPathInput" placeholder="C:/path/to/kit.exe" class="full-width">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="updateProgress" class="update-progress" style="display: none;">
+                    <h3>Update Progress</h3>
+                    <div id="updateLog" class="update-log"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeUpdateModal()">Cancel</button>
+                <button class="btn btn-primary" id="startUpdateBtn" onclick="startLibraryUpdate()">🚀 Start Update</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Kit Config Modal (aif-pipeline config add --from) -->
+    <div id="addKitConfigModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Add Kit Configuration</h2>
+                <button class="btn-icon modal-close" onclick="closeAddKitConfigModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">
+                    Add a named configuration from a Kit install directory. This runs
+                    <code>aif-pipeline config add &lt;name&gt; --from &lt;path&gt;</code> and auto-detects Kit executable, release dir, and validator versions.
+                </p>
+                <div class="setting-field">
+                    <label for="addConfigName">Config name</label>
+                    <input type="text" id="addConfigName" class="full-width" placeholder="e.g. ngc_110, fat_110" maxlength="80">
+                    <small class="field-hint">Name used with <code>config use &lt;name&gt;</code> (no path separators)</small>
+                </div>
+                <div class="setting-field">
+                    <label for="addConfigKitPath">Kit install location</label>
+                    <div class="path-input-group">
+                        <input type="text" id="addConfigKitPath" class="path-input full-width" placeholder="e.g. D:/build/ngc/USD_Composer_110.0.0 or D:/build/usd_composer-fat/110.0.0.release">
+                        <button type="button" class="btn btn-secondary" onclick="browseAddConfigKitPath()">📁 Browse</button>
+                    </div>
+                    <small class="field-hint">Path to the Kit install directory (NGC build or fat-packaged build root)</small>
+                </div>
+                <div id="addKitConfigError" class="settings-error" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddKitConfigModal()">Cancel</button>
+                <button class="btn btn-primary" id="addKitConfigSubmitBtn" onclick="submitAddKitConfig()">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Kit Config Confirmation Modal -->
+    <div id="deleteKitConfigModal" class="modal">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header">
+                <h2>Delete Configuration</h2>
+                <button class="btn-icon modal-close" onclick="closeDeleteKitConfigModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the configuration <strong id="deleteConfigName"></strong>?</p>
+                <p id="deleteConfigActiveWarning" class="settings-error" style="display: none; margin-top: 0.5rem;">
+                    This is the currently active configuration. After deletion you will need to select another configuration.
+                </p>
+                <div id="deleteKitConfigError" class="settings-error" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteKitConfigModal()">Cancel</button>
+                <button class="btn btn-danger" id="deleteKitConfigSubmitBtn" onclick="submitDeleteKitConfig()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Browse folder modal for Add Kit Config path -->
+    <div id="addKitConfigBrowseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📁 Select Kit install directory</h2>
+                <button class="btn-icon modal-close" onclick="closeAddKitConfigBrowseModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="path-input-group" style="margin-bottom: 0.75rem;">
+                    <input type="text" id="addConfigBrowsePath" class="path-input full-width" readonly>
+                </div>
+                <div id="addConfigBrowseList" class="file-browser-list" style="max-height: 320px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddKitConfigBrowseModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="selectAddConfigBrowseFolder()">Select this folder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conversion Settings Modal -->
+    <div id="conversionSettingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Conversion Settings</h2>
+                <button class="btn-icon modal-close" onclick="closeConversionSettings()">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="config-save-notice">
+                    <strong>Note:</strong> Changes are saved to both <code>~/.aif-pipeline/config.yaml</code> and the active named config file.
+                </div>
+
+                <div class="settings-section">
+                    <h3>Converter Spec</h3>
+                    <div class="setting-field">
+                        <label for="settingSpec">Spec File Path</label>
+                        <input type="text" id="settingSpec" class="full-width" placeholder="scripts/data/creo_spec.json">
+                        <small class="field-hint">JSON file that controls import options (units, materials, instancing). See scripts/data/ for examples. Auto-detected from input file type when set to Auto.</small>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Performance</h3>
+                    <div class="setting-field">
+                        <label for="settingConcurrent">Concurrent Processes</label>
+                        <input type="number" id="settingConcurrent" class="full-width" min="1" max="128" placeholder="64">
+                        <small class="field-hint">Number of files converted in parallel. Lower this if you run out of memory on large assemblies (default: 64)</small>
+                    </div>
+
+                    <div class="setting-field">
+                        <label>Timeout</label>
+                        <div class="timeout-inputs">
+                            <div class="timeout-group">
+                                <input type="number" id="settingTimeoutHours" min="0" max="10" placeholder="0">
+                                <label>Hours</label>
+                            </div>
+                            <div class="timeout-group">
+                                <input type="number" id="settingTimeoutMinutes" min="0" max="59" placeholder="0">
+                                <label>Minutes</label>
+                            </div>
+                            <div class="timeout-group">
+                                <input type="number" id="settingTimeoutSeconds" min="0" max="59" placeholder="0">
+                                <label>Seconds</label>
+                            </div>
+                        </div>
+                        <small class="field-hint">Max time per file before it is killed and marked as timed out. Total: <strong id="settingTimeoutTotal">0 seconds</strong> (default: 7200s = 2 hours)</small>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Options</h3>
+                    <div class="setting-field">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="settingSkipExisting">
+                            <span>Skip Already Converted Files</span>
+                        </label>
+                        <small class="field-hint">When re-running on the same folder, skip files whose output USD already exists. Useful for resuming interrupted batch jobs.</small>
+                    </div>
+                </div>
+
+                <div id="settingsLoadError" class="settings-error" style="display: none;"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeConversionSettings()">Cancel</button>
+                <button class="btn btn-primary" id="saveSettingsBtn" onclick="saveConversionSettings()">💾 Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Optimization Settings Modal -->
+    <div id="optimizationSettingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Optimization Settings</h2>
+                <button class="btn-icon modal-close" onclick="closeOptimizationSettings()">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="config-save-notice">
+                    <strong>Note:</strong> Changes are saved to both <code>~/.aif-pipeline/config.yaml</code> and the active named config file.
+                </div>
+
+                <div class="settings-section">
+                    <h3>Scene Optimizer Preset</h3>
+                    <div class="setting-field">
+                        <label for="settingOptPreset">Preset File Path</label>
+                        <input type="text" id="settingOptPreset" class="full-width" placeholder="so/generic/generic_preset.json">
+                        <small class="field-hint">JSON preset defining the optimization pipeline (decimation, cleanup, dedup, etc.). See so/generic/generic_preset.json for the default.</small>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Performance</h3>
+                    <div class="setting-field">
+                        <label for="settingOptConcurrent">Concurrent Processes</label>
+                        <input type="number" id="settingOptConcurrent" class="full-width" min="1" max="32" placeholder="4">
+                        <small class="field-hint">Number of files optimized in parallel. Each process launches a Kit instance - lower this if GPU memory is limited (default: 4)</small>
+                    </div>
+
+                    <div class="setting-field">
+                        <label>Timeout</label>
+                        <div class="timeout-inputs">
+                            <div class="timeout-group">
+                                <input type="number" id="settingOptTimeoutHours" min="0" max="10" placeholder="0">
+                                <label>Hours</label>
+                            </div>
+                            <div class="timeout-group">
+                                <input type="number" id="settingOptTimeoutMinutes" min="0" max="59" placeholder="0">
+                                <label>Minutes</label>
+                            </div>
+                            <div class="timeout-group">
+                                <input type="number" id="settingOptTimeoutSeconds" min="0" max="59" placeholder="0">
+                                <label>Seconds</label>
+                            </div>
+                        </div>
+                        <small class="field-hint">Max time per file before it is killed and marked as timed out. Total: <strong id="settingOptTimeoutTotal">0 seconds</strong> (default: 3600s = 1 hour)</small>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Options</h3>
+                    <div class="setting-field">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="settingOptSkipExisting">
+                            <span>Skip Already Optimized Files</span>
+                        </label>
+                        <small class="field-hint">When re-running on the same folder, skip files whose output already exists. Useful for resuming interrupted batch jobs.</small>
+                    </div>
+
+                    <div class="setting-field">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="settingOptDynamicPreset">
+                            <span>Dynamic Preset</span>
+                        </label>
+                        <small class="field-hint">Only process meshes defined natively in the root layer, skipping referenced and payloaded geometry to avoid duplicate processing</small>
+                    </div>
+                </div>
+
+                <div id="optimizationSettingsLoadError" class="settings-error" style="display: none;"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeOptimizationSettings()">Cancel</button>
+                <button class="btn btn-primary" id="saveOptSettingsBtn" onclick="saveOptimizationSettings()">💾 Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Validation Settings Modal -->
+    <div id="validationSettingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Validation Settings</h2>
+                <button class="btn-icon modal-close" onclick="closeValidationSettings()">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="config-save-notice">
+                    <strong>Note:</strong> Changes are saved to both <code>~/.aif-pipeline/config.yaml</code> and the active named config file.
+                </div>
+
+                <div class="settings-section">
+                    <h3>Validation Mode</h3>
+                    <div class="setting-field">
+                        <label for="settingValMode">Mode</label>
+                        <select id="settingValMode" class="full-width" onchange="toggleFeatureSettings()">
+                            <option value="standard">Standard (Category-based)</option>
+                            <option value="feature">Feature (Validate against specific feature)</option>
+                        </select>
+                        <small class="field-hint">Standard mode validates by categories (Basic, Usd, Omni). Feature mode validates against a specific feature definition.</small>
+                    </div>
+
+                    <div id="featureSettings" class="feature-settings" style="display: none;">
+                        <div class="setting-field">
+                            <label for="settingValFeatureName">Feature Name</label>
+                            <input type="text" id="settingValFeatureName" class="full-width" placeholder="minimal_placeable_visual">
+                            <small class="field-hint">SimReady feature to validate against (e.g., minimal_placeable_visual). Defines which rules apply.</small>
+                        </div>
+                        <div class="setting-field">
+                            <label for="settingValFeatureVersion">Feature Version</label>
+                            <input type="text" id="settingValFeatureVersion" class="full-width" placeholder="1.0.0">
+                            <small class="field-hint">Version of the feature definition (e.g., 1.0.0)</small>
+                        </div>
+                        <div class="setting-field">
+                            <label for="settingValPredicate">Severity Filter</label>
+                            <select id="settingValPredicate" class="full-width">
+                                <option value="Any">Any (All issues)</option>
+                                <option value="IsError">Errors only</option>
+                                <option value="IsWarning">Warnings only</option>
+                            </select>
+                            <small class="field-hint">Control which issues appear in results - use Errors only to focus on blockers</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Performance</h3>
+                    <div class="setting-field">
+                        <label for="settingValConcurrent">Concurrent Processes</label>
+                        <input type="number" id="settingValConcurrent" class="full-width" min="1" max="64" placeholder="10">
+                        <small class="field-hint">Number of files validated in parallel. Each process launches a Kit instance (default: 10)</small>
+                    </div>
+
+                    <div class="setting-field">
+                        <label>Timeout</label>
+                        <div class="timeout-inputs">
+                            <div class="timeout-group">
+                                <input type="number" id="settingValTimeoutHours" min="0" max="100" placeholder="0">
+                                <label>Hours</label>
+                            </div>
+                            <div class="timeout-group">
+                                <input type="number" id="settingValTimeoutMinutes" min="0" max="59" placeholder="0">
+                                <label>Minutes</label>
+                            </div>
+                            <div class="timeout-group">
+                                <input type="number" id="settingValTimeoutSeconds" min="0" max="59" placeholder="0">
+                                <label>Seconds</label>
+                            </div>
+                        </div>
+                        <small class="field-hint">Max time per file before it is killed and marked as timed out. Total: <strong id="settingValTimeoutTotal">0 seconds</strong> (default: 7200s = 2 hours)</small>
+                    </div>
+
+                    <div class="setting-field">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="settingValFineGrained" onchange="toggleFineGrainedTimeout()">
+                            <span>Fine-Grained Mode</span>
+                        </label>
+                        <small class="field-hint">Run each rule in its own Kit process for per-rule timing diagnostics. Much slower - use only to identify which rules are bottlenecks.</small>
+                    </div>
+
+                    <div id="fineGrainedTimeoutSection" class="setting-field" style="display: none;">
+                        <label for="settingValTimeoutPerRule">Timeout Per Rule (seconds)</label>
+                        <input type="number" id="settingValTimeoutPerRule" class="full-width" min="10" max="3600" placeholder="600">
+                        <small class="field-hint">Maximum time for each individual validation rule (default: 600 seconds)</small>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Options</h3>
+                    <div class="setting-field">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="settingValSkipExisting">
+                            <span>Skip Already Validated Files</span>
+                        </label>
+                        <small class="field-hint">When re-running on the same folder, skip files that already have a .log in the output directory</small>
+                    </div>
+
+                    <div class="setting-field">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="settingValFix">
+                            <span>Apply Fixes (Default)</span>
+                        </label>
+                        <small class="field-hint">Automatically apply fixes for validation errors that have auto-fix support (can be overridden per-run)</small>
+                    </div>
+
+                    <div class="setting-field">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="settingValCsvOutput" checked>
+                            <span>Generate CSV Output</span>
+                        </label>
+                        <small class="field-hint">Output validation results as CSV in addition to text reports</small>
+                    </div>
+
+                    <div class="setting-field">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="settingValNativeGeomFilter">
+                            <span>Native Geometry Filter</span>
+                        </label>
+                        <small class="field-hint">Skip geometry rules (normals, topology, extents) on files that only contain referenced/payloaded geometry, not their own meshes</small>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Version Info</h3>
+                    <div class="setting-field">
+                        <label for="settingValValidatorVersion">Asset Validator Version</label>
+                        <input type="text" id="settingValValidatorVersion" class="full-width" readonly placeholder="—">
+                        <small class="field-hint">Set by <code>aif-pipeline config add --from &lt;kit_directory&gt;</code></small>
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="settingValSoValidatorVersion">Scene Optimizer Validator Version</label>
+                        <input type="text" id="settingValSoValidatorVersion" class="full-width" readonly placeholder="—">
+                        <small class="field-hint">Set by <code>aif-pipeline config add --from &lt;kit_directory&gt;</code></small>
+                    </div>
+                </div>
+
+                <div id="validationSettingsLoadError" class="settings-error" style="display: none;"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeValidationSettings()">Cancel</button>
+                <button class="btn btn-primary" id="saveValSettingsBtn" onclick="saveValidationSettings()">💾 Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Metadata Editor Modal -->
+    <div id="metadataEditorModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>✏️ Edit Metadata Properties</h2>
+                <button class="btn-icon modal-close" onclick="closeMetadataEditorModal()">✕</button>
+            </div>
+            <div class="modal-body modal-body-scroll">
+                <div id="metadataPropertiesList" class="properties-list">
+                    <!-- Properties will be rendered here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeMetadataEditorModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveMetadataFromModal()">💾 Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Config Viewer Modal (read-only) -->
+    <div id="configViewerModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="configViewerTitle">📄 Config File</h2>
+                <button class="btn-icon modal-close" onclick="closeConfigViewer()">✕</button>
+            </div>
+            <div class="modal-body modal-body-scroll">
+                <div id="configViewerPath" class="config-viewer-path"></div>
+                <pre id="configViewerContent" class="config-viewer-content">Loading...</pre>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeConfigViewer()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+    // Server connection health check
+    (function() {
+        const SERVER_URL = '/api/health';
+        const POLL_INTERVAL = 5000;
+        let wasConnected = true;
+
+        async function checkHealth() {
+            const el = document.getElementById('serverStatus');
+            if (!el) return;
+            try {
+                const resp = await fetch(SERVER_URL, { method: 'GET', cache: 'no-store' });
+                if (resp.ok) {
+                    el.className = 'server-status connected';
+                    el.title = 'Server connected';
+                    el.querySelector('.server-status-text').textContent = 'Connected';
+                    wasConnected = true;
+                } else {
+                    throw new Error('not ok');
+                }
+            } catch (_) {
+                el.className = 'server-status disconnected';
+                el.title = 'Server not reachable';
+                el.querySelector('.server-status-text').textContent = 'Disconnected';
+                wasConnected = false;
+            }
+        }
+
+        checkHealth();
+        setInterval(checkHealth, POLL_INTERVAL);
+    })();
+    </script>
+    <script src="csrf.js"></script>
+    <script src="processors.js"></script>
+    <script src="app.js"></script>
+    <script src="library_updater.js"></script>
+    <script src="convert.js"></script>
+    <script src="optimize.js"></script>
+    <script src="validate.js"></script>
+    <script src="run.js"></script>
+    <script src="metadata.js"></script>
+</body>
+</html>

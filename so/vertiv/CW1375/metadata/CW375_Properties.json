@@ -1,0 +1,251 @@
+{
+    "properties": {
+        "aif:core:manufacturer": {
+            "type": "string",
+            "value": "Vertiv",
+            "description": "Equipment manufacturer name"
+        },
+        "aif:core:modelNumber": {
+            "type": "string",
+            "value": "Liebert CW 375",
+            "description": "Equipment model number"
+        },
+        "aif:core:overallGeometryDimensions": {
+            "type": "float3",
+            "value": [
+                3050.0,
+                1150.0,
+                3407.0
+            ],
+            "description": "Overall Geometry (WxDxH) (metric)"
+        },
+        "aif:core:weight": {
+            "type": "float",
+            "value": 3300.0,
+            "description": "Equipment weight in kilograms"
+        },
+        "aif:core:height": {
+            "type": "float",
+            "value": 3407.0,
+            "description": "Equipment height in mm"
+        },
+        "aif:core:width": {
+            "type": "float",
+            "value": 3050.0,
+            "description": "Equipment width in mm"
+        },
+        "aif:core:depth": {
+            "type": "float",
+            "value": 1150.0,
+            "description": "Equipment depth in mm"
+        },
+        "aif:core:installationClearance": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Installation Clearance in mm"
+        },
+        "aif:core:accessibilityRequirement": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Service clearance in mm"
+        },
+        "aif:core:assetVersion": {
+            "type": "string",
+            "value": "0.1.0",
+            "description": "Design Revision of Digital Twin Asset"
+        },
+        "aif:core:assetClass": {
+            "type": "string",
+            "value": "CRAH",
+            "description": "Class of AI Factory Equipment"
+        },
+        "aif:core:sceneOptimizerVersion": {
+            "type": "string",
+            "value": "110.0.0",
+            "description": "Scene Optimizer version"
+        },
+        "aif:core:assetValidatorVersion": {
+            "type": "string",
+            "value": "1.10.4",
+            "description": "Asset Validator version"
+        },
+        "aif:core:assetDescription": {
+            "type": "string",
+            "value": "Liebert CW 375 - Chilled Water Computer Room Air Handler, 375 kW nominal cooling capacity",
+            "description": "Human Readable Description of Asset"
+        },
+        "aif:core:connectsToModelDocumentation": {
+            "type": "string",
+            "value": "https://www.vertiv.com/en-us/products-catalog/thermal-management/room-cooling/liebert--cw-chilled-water-cooling-system-305-440kw/",
+            "description": "Url to online documentation"
+        },
+        "aif:core:assetCreationDate": {
+            "type": "string",
+            "value": "",
+            "description": "Creation Date of Revision of Asset ISO 8601 format (YYYY-MM-DD)"
+        },
+        "aif:spec:faceArea": {
+            "type": "float",
+            "value": 6.04,
+            "description": "Face Area in sq. m"
+        },
+        "aif:spec:nominalCoolingCapacity": {
+            "type": "float",
+            "value": 375.0,
+            "description": "Nominal Cooling Capacity in KW"
+        },
+        "aif:spec:totalCapacity": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Total Capacity in KW"
+        },
+        "aif:spec:sensibleCapacity": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Sensible Capacity in KW"
+        },
+        "aif:spec:flowRate": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Flow rate in GPM"
+        },
+        "aif:spec:returnAirVolume": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Return Air Volume in ACFM"
+        },
+        "aif:spec:fanMotorPowerMax": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Fan Motor Power Max in KW"
+        },
+        "aif:spec:unitPressureDrop": {
+            "type": "float",
+            "value": 113557.91,
+            "description": "Unit Pressure Drop, ft of Water"
+        },
+        "aif:spec:externalStaticUnitPressure": {
+            "type": "float",
+            "value": 0.0,
+            "description": "External_Static_Unit_Pressure in .w.g(Pa)"
+        },
+        "aif:spec:electricalPanelAccess": {
+            "type": "float",
+            "value": 1676.0,
+            "description": "Electrical Panel Access in mm"
+        },
+        "aif:spec:nominalAirVolume": {
+            "type": "float",
+            "value": 27.14,
+            "description": "Nominal Air Volume in CFM"
+        },
+        "aif:spec:maximumHp": {
+            "type": "float",
+            "value": 11.84,
+            "description": "Fan Motor Maximum horse power"
+        },
+        "aif:spec:numberOfFans": {
+            "type": "int",
+            "value": 4,
+            "description": "Number Of Fans of EC Fans"
+        },
+        "aif:spec:numberOfRows": {
+            "type": "int",
+            "value": 6,
+            "description": "Number Of Rows of Chilled Water Coil"
+        },
+        "aif:spec:faceVelocity": {
+            "type": "float",
+            "value": 2.25,
+            "description": "Face Velocity in FPM of Chilled Water Coil"
+        },
+        "aif:spec:primaryPipeDiameter": {
+            "type": "float",
+            "value": 100.0,
+            "description": "Primary Pipe Diameter"
+        },
+        "aif:spec:secondaryPipeDiameter": {
+            "type": "float",
+            "value": 100.0,
+            "description": "Secondary Pipe Diameter"
+        },
+        "aif:spec:pipingConnection": {
+            "type": "string",
+            "value": "Top or Bottom Connections",
+            "description": "Piping Connection, Top and Bottom"
+        },
+        "aif:spec:primaryControl": {
+            "type": "string",
+            "value": "2-Way Modulating Control",
+            "description": "Primary Control"
+        },
+        "aif:spec:powerSupply": {
+            "type": "float",
+            "value": 480.0,
+            "description": "Power Supply"
+        },
+        "aif:spec:electricalNominalVoltage": {
+            "type": "float",
+            "value": 480.0,
+            "description": "Electrical Nominal Voltage"
+        },
+        "aif:spec:electricalCurrent": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Electrical Current"
+        },
+        "aif:spec:electricalFrequency": {
+            "type": "float",
+            "value": 60.0,
+            "description": "Electrical Frequency in Hz"
+        },
+        "aif:spec:electricalPowerRating": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Electrical Power Rating"
+        },
+        "aif:spec:electricalPhase": {
+            "type": "int",
+            "value": 3,
+            "description": "Electrical Phase"
+        },
+        "aif:spec:electricalPanelOptions": {
+            "type": "string",
+            "value": "",
+            "description": "Electrical Panel Options"
+        },
+        "aif:spec:humidification": {
+            "type": "string",
+            "value": "",
+            "description": "Humidification"
+        },
+        "aif:spec:airFilter": {
+            "type": "string",
+            "value": "",
+            "description": "Air_Filter"
+        },
+        "aif:spec:coil": {
+            "type": "string",
+            "value": "",
+            "description": "Coil Name"
+        },
+        "aif:spec:highVoltageOptions": {
+            "type": "float",
+            "value": 0.0,
+            "description": "High Voltage Options"
+        },
+        "aif:spec:monitoring": {
+            "type": "string",
+            "value": "",
+            "description": "Monitoring Type"
+        }
+    },
+    "metadata": {
+        "description": "AI Factory equipment metadata",
+        "version": "0.1.0",
+        "namespace": "aif",
+        "created": "2026-01-21",
+        "updated": "2026-02-04",
+        "equipment_type": "CRAH"
+    }
+}

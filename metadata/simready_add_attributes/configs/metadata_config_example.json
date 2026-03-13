@@ -1,0 +1,440 @@
+{
+  "_comment": "Example metadata configuration for USD prims",
+  "_comment2": "Apply with: python usd_add_metadata_attributes.py scene.usda --config metadata_config_example.json",
+  "_comment3": "HOOPS Migration: If prims have omni:hoops:metadata:qcode (any casing), they will be automatically migrated to USD semantic schema",
+
+  "_comment_patterns": "=== WILDCARD PATTERNS ===",
+  "_comment_pattern_star": "  * = matches any characters (except /)",
+  "_comment_pattern_doublestar": "  ** = matches any path segments (including /)",
+  "_comment_pattern_question": "  ? = matches exactly one character",
+
+  "_example_pattern_1": "Example: '/World/Props/lock_*' matches lock_01, lock_02, lock_handle",
+  "_example_pattern_2": "Example: '/World/**/Handles' matches Handles at any depth",
+  "_example_pattern_3": "Example: '/World/Screws/screw_?' matches screw_1, screw_A (single char)",
+
+  "/World/Sensors/FrontRadar": {
+    "sensor": {
+      "type": "radar",
+      "config": {
+        "range": 200.0,
+        "fov": 120.0,
+        "frequency": 77.0,
+        "threshold": 0.5,
+        "enabled": true
+      }
+    },
+    "caption": "Front-facing radar sensor for long-range detection",
+    "wikidata": {
+      "id": ["Q39297"],
+      "label": ["Radar", "Sensor"],
+      "description": "Object-detection system using radio waves",
+      "category": ["sensor", "detection_system"]
+    }
+  },
+
+  "/World/Sensors/RoofLidar": {
+    "sensor": {
+      "type": "lidar",
+      "config": {
+        "range": 100.0,
+        "fov": 360.0,
+        "channels": 64,
+        "rotation_rate": 10.0,
+        "points_per_second": 100000
+      }
+    },
+    "caption": "Roof-mounted 64-channel LiDAR for 360-degree scanning",
+    "wikidata": {
+      "id": "Q193306",
+      "label": "Lidar",
+      "description": "Detection system using light from a laser"
+    }
+  },
+
+  "/World/Sensors/RearUltrasonic": {
+    "sensor": {
+      "type": "ultrasonic",
+      "config": {
+        "range": 5.0,
+        "fov": 60.0,
+        "frequency": 40.0
+      }
+    },
+    "caption": "Rear ultrasonic proximity sensor for parking assistance"
+  },
+
+  "/World/Vehicle/Sedan": {
+    "wikidata": {
+      "id": ["Q1420", "Q193692"],
+      "label": ["Automobile", "Sedan", "Passenger_vehicle"],
+      "description": "Wheeled motor vehicle for transportation",
+      "category": ["vehicle", "transportation"],
+      "query": "automobile sedan"
+    },
+    "caption": {
+      "text": "Blue sedan with four doors, modern design with aerodynamic profile",
+      "type": "manual",
+      "confidence": 1.0,
+      "language": "en"
+    }
+  },
+
+  "/World/Buildings/Office": {
+    "wikidata": {
+      "id": "Q41176",
+      "label": "Building",
+      "description": "Structure with walls and roof",
+      "category": "architecture"
+    },
+    "caption": [
+      {
+        "text": "Modern office building with glass facade and steel frame construction",
+        "type": "manual",
+        "confidence": 1.0,
+        "language": "en"
+      },
+      {
+        "text": "Edificio de oficinas moderno con fachada de vidrio",
+        "type": "manual",
+        "confidence": 1.0,
+        "language": "es"
+      },
+      {
+        "text": "AI-generated: Contemporary commercial structure featuring extensive glazing and minimalist architectural design",
+        "type": "ai_generated",
+        "confidence": 0.92,
+        "language": "en",
+        "model": "GPT-4-Vision"
+      }
+    ]
+  },
+
+  "/World/Environment/Tree_Oak_01": {
+    "wikidata": {
+      "id": "Q10884",
+      "label": "Tree",
+      "description": "Perennial woody plant",
+      "category": "plant"
+    },
+    "caption": "Mature oak tree with dense foliage and thick trunk"
+  },
+
+  "/World/Infrastructure/TrafficLight_01": {
+    "wikidata": {
+      "id": "Q47473",
+      "label": "Traffic light",
+      "description": "Signaling device to control traffic flow",
+      "category": "infrastructure"
+    },
+    "caption": "Standard three-light traffic signal with red, yellow, and green lights"
+  },
+
+  "/World/Characters/Pedestrian_01": {
+    "wikidata": {
+      "id": "Q516",
+      "label": "Human",
+      "description": "Species of hominid in the genus Homo",
+      "category": "character"
+    },
+    "caption": {
+      "text": "Adult pedestrian walking on sidewalk, wearing casual clothing",
+      "type": "ai_generated",
+      "confidence": 0.88,
+      "language": "en",
+      "model": "BLIP-2"
+    }
+  },
+
+  "/World/Sensors/Camera_Front": {
+    "sensor": {
+      "type": "camera",
+      "config": {
+        "resolution": [1920, 1080],
+        "fov": 90.0,
+        "fps": 30
+      }
+    },
+    "caption": "Front-facing HD camera for visual perception",
+    "wikidata": {
+      "id": "Q15328",
+      "label": "Camera",
+      "description": "Optical device for recording images"
+    }
+  },
+
+  "/World/Sensors/IMU": {
+    "sensor": {
+      "type": "imu",
+      "config": {
+        "rate": 100.0,
+        "axes": 6
+      }
+    },
+    "caption": "6-axis IMU providing acceleration and rotation data"
+  },
+
+  "/World/Sensors/GPS": {
+    "sensor": {
+      "type": "gps",
+      "config": {
+        "rate": 10.0,
+        "accuracy": 2.5
+      }
+    },
+    "caption": "GPS receiver for global positioning"
+  },
+
+  "/World/Props/Toolbox": {
+    "physics": {
+      "mass": 0.7666185754246425,
+      "centerofmass": [0.1146591529250145, 0.0000034463428164599463, 0.019787363708019257],
+      "inertia": [0.016306107200877593, 0.0038025149273659526, 0.01945798596500273]
+    },
+    "wikidata": {
+      "id": "Q1501161",
+      "label": "Toolbox",
+      "description": "Container for storing and organizing tools"
+    },
+    "caption": "Metal toolbox with handle and compartments for tool storage"
+  },
+
+  "/World/Props/Crate": {
+    "physics": {
+      "mass": 15.5,
+      "density": 950,
+      "centerofmass": [0.0, 0.0, 0.0],
+      "dynamicFriction": 0.5,
+      "staticFriction": 0.6,
+      "restitution": 0.2
+    },
+    "caption": "Wooden shipping crate with friction properties"
+  },
+
+  "_comment_pattern_examples": "=== PATTERN EXAMPLES ===",
+  "_comment_pattern_note": "Use wildcards to apply metadata to multiple prims at once",
+
+  "/World/Props/Toolbox/lock_*": {
+    "_comment": "Applies to all prims starting with 'lock_' (e.g., lock_01, lock_02, lock_handle)",
+    "physics": {
+      "mass": 0.02,
+      "centerofmass": [0.0, 0.0, 0.0],
+      "inertia": [0.00001, 0.00001, 0.00001],
+      "density": 800,
+      "dynamicFriction": 0.3,
+      "staticFriction": 0.4
+    },
+    "wikidata": {
+      "id": "Q105731",
+      "label": "Lock",
+      "description": "Mechanical or electronic fastening device"
+    },
+    "caption": "Lock mechanism component"
+  },
+
+  "/World/**/Handles": {
+    "_comment": "Applies to all 'Handles' prims at any depth in the hierarchy",
+    "physics": {
+      "mass": 0.15,
+      "density": 950,
+      "dynamicFriction": 0.4,
+      "staticFriction": 0.5
+    },
+    "wikidata": {
+      "id": "Q48013",
+      "label": "Handle",
+      "description": "Part of object held in the hand"
+    },
+    "caption": "Handle for carrying or gripping"
+  },
+
+  "/World/Props/**/hinge_*": {
+    "_comment": "Applies to all prims starting with 'hinge_' anywhere under /World/Props/",
+    "physics": {
+      "mass": 0.05,
+      "density": 800,
+      "dynamicFriction": 0.2,
+      "staticFriction": 0.3
+    },
+    "wikidata": {
+      "id": "Q208421",
+      "label": "Hinge",
+      "description": "Mechanical bearing that connects two objects"
+    }
+  },
+
+  "/World/Fasteners/screw_?": {
+    "_comment": "Applies to single-character numbered screws (screw_1, screw_A, etc.)",
+    "physics": {
+      "mass": 0.001,
+      "density": 800
+    },
+    "wikidata": {
+      "id": "Q42634",
+      "label": "Screw",
+      "description": "Type of fastener"
+    }
+  },
+
+  "/RootNode/Geometry/Toolbox/toolbox_??_obj_*": {
+    "_comment": "Applies to numbered toolbox components (toolbox_01_obj_00, toolbox_02_obj_mesh, etc.)",
+    "physics": {
+      "mass": 0.766,
+      "centerofmass": [0.114, 0.0, 0.019],
+      "inertia": [0.016, 0.003, 0.019]
+    },
+    "caption": "Toolbox component part"
+  },
+
+  "_comment_collision": "=== COLLISION MESH EXAMPLES ===",
+  "_comment_collision_info": "Collision meshes define how objects interact physically. Note: requires UsdPhysics in your USD build.",
+
+  "/World/Environment/Floor": {
+    "_comment": "Static floor with simple collision",
+    "collision": {
+      "approximation": "boundingCube",
+      "enabled": true
+    }
+  },
+
+  "/World/Props/Box_01": {
+    "_comment": "Dynamic box with convex hull collision",
+    "collision": {
+      "approximation": "convexHull",
+      "enabled": true,
+      "contact_offset": 0.02,
+      "rest_offset": 0.0
+    },
+    "physics": {
+      "mass": 2.5,
+      "density": 950
+    }
+  },
+
+  "/World/Character/Body": {
+    "_comment": "Character body with decomposed convex collision for accuracy",
+    "collision": {
+      "approximation": "convexDecomposition",
+      "enabled": true
+    }
+  },
+
+  "/World/Vehicles/Car_*": {
+    "_comment": "Vehicles with simplified mesh collision and collision group",
+    "collision": {
+      "approximation": "meshSimplification",
+      "enabled": true,
+      "collision_group": "vehicle"
+    }
+  },
+
+  "/World/Sensors/LidarMount": {
+    "_comment": "Sensor mount with no collision (pass-through)",
+    "collision": {
+      "enabled": false
+    }
+  },
+
+  "/World/Props/ComplexMesh": {
+    "_comment": "Complex mesh with SDF (Signed Distance Field) collision for high-quality contact generation",
+    "_comment2": "SDF collision requires NVIDIA PhysX USD extensions (PhysxSchema)",
+    "collision": {
+      "approximation": "sdf",
+      "enabled": true,
+      "sdf_resolution": 256,
+      "sdf_narrow_band_thickness": 0.1,
+      "sdf_margin": 0.01,
+      "contact_offset": 0.02
+    },
+    "physics": {
+      "mass": 10.0,
+      "density": 1200
+    },
+    "wikidata": {
+      "id": "Q15792",
+      "label": "Complex_object"
+    }
+  },
+
+  "_comment_joints": "=== PHYSICS JOINTS EXAMPLES ===",
+  "_comment_joints_info": "Joints are defined at the top level with '_joints' key. They connect bodies together with constraints.",
+  "_comment_joints_modes": "Joint Creation Modes:",
+  "_comment_joints_mode1": "  1. Hybrid Mode (DEFAULT) - Creates PhysicsRevoluteJoint with standard physics:* + custom pxr:usd:physics:* + CollectionAPI (maximum compatibility)",
+  "_comment_joints_mode2": "  2. Custom Attributes Only (use_usd_physics_schema: false) - Creates Xform with only custom attributes and CollectionAPI (Omniverse pattern)",
+
+  "_joints": [
+    {
+      "_comment": "Revolute joint (hinge) - connects lid to toolbox body (default mode: hybrid with typed physics prim)",
+      "path": "/World/Joints/ToolboxLidHinge",
+      "type": "revolute",
+      "body0": "/RootNode/Geometry/Toolbox/toolbox_lid",
+      "body1": "/RootNode/Geometry/Toolbox/toolbox_body",
+      "axis": "Y",
+      "localPos0": [0.15, 0, 0.1],
+      "localPos1": [0.15, 0, 0.15],
+      "lower_limit": 0,
+      "upper_limit": 120,
+      "enabled": true
+    },
+    {
+      "_comment": "Fixed joint - welds handle to body (no motion)",
+      "path": "/World/Joints/HandleFixed",
+      "type": "fixed",
+      "body0": "/World/Props/DoorHandle",
+      "body1": "/World/Props/Door",
+      "localPos0": [0, 0, 0],
+      "localPos1": [0.8, 0, 1.2]
+    },
+    {
+      "_comment": "Prismatic joint (slider) - drawer sliding mechanism",
+      "path": "/World/Joints/DrawerSlider",
+      "type": "prismatic",
+      "body0": "/World/Furniture/Drawer",
+      "body1": "/World/Furniture/Cabinet",
+      "axis": "X",
+      "lower_limit": 0,
+      "upper_limit": 0.5,
+      "enabled": true
+    },
+    {
+      "_comment": "Spherical joint (ball-and-socket) - robotic arm joint",
+      "path": "/World/Joints/RobotShoulder",
+      "type": "spherical",
+      "body0": "/World/Robot/UpperArm",
+      "body1": "/World/Robot/Torso",
+      "localPos0": [0, 0, 0.2],
+      "localPos1": [0.3, 0, 1.5]
+    },
+    {
+      "_comment": "Distance joint - keeps objects at fixed distance (like a rod)",
+      "path": "/World/Joints/SuspensionRod",
+      "type": "distance",
+      "body0": "/World/Vehicle/Wheel_FL",
+      "body1": "/World/Vehicle/Chassis",
+      "localPos0": [0, 0, 0],
+      "localPos1": [-0.8, 0.9, 0.3]
+    },
+    {
+      "_comment": "D6 joint - 6 degrees of freedom, fully customizable",
+      "path": "/World/Joints/CustomConstraint",
+      "type": "D6",
+      "body0": "/World/Props/PendulumBob",
+      "body1": "/World/Props/PendulumMount",
+      "localPos0": [0, 0, 0.5],
+      "break_force": 1000,
+      "break_torque": 50
+    },
+    {
+      "_comment": "Example with custom attributes only (Omniverse pattern)",
+      "_comment2": "Setting use_usd_physics_schema to false creates ONLY custom pxr:usd:physics:* attributes (no standard physics:* attributes)",
+      "path": "/World/Joints/OmniverseOnlyHinge",
+      "type": "revolute",
+      "body0": "/World/Props/CustomDoor",
+      "body1": "/World/Props/CustomFrame",
+      "axis": "Y",
+      "lower_limit": -120,
+      "upper_limit": 0,
+      "use_usd_physics_schema": false,
+      "_benefit": "Lightweight, follows Omniverse conventions, but may not work with all standard USD Physics tools"
+    }
+  ]
+}

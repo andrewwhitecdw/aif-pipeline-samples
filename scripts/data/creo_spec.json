@@ -1,0 +1,20 @@
+{
+    "instancing": false,
+    "convertHidden": false,
+    "convertMetadata": true,
+    "bOptimize": false,
+    "dMetersPerUnit": 0.0,
+    "globalXforms": false,
+    "tessLOD": 2,
+    "accurateSurfaceCurvatures": true,
+    "accurateTessellation": false,
+    "dedup": true,
+    "useMaterials": true,
+    "materialType": 1,
+    "useNormals": true,
+    "reportProgress": true,
+    "reportProgressFreq": 4.0,
+    "convertCurves": false,
+    "iUpAxis": 0,
+    "sOptimizeConfig": ""
+}

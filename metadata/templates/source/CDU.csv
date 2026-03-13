@@ -1,0 +1,70 @@
+Parameter,Value,USD Attribute Namespace,Attribute Type,Description,SI Unit Values,Needed (Required / Optional)
+Cooling_Type,,aif:spec:coolingType,string,Primary Cooling type: Water/Glycol,,Required
+Mount_Style,,aif:spec:mountStyle,string,"Mount Style: In Row, In Rack",,Required
+Cooling_Capacity_Curve,,aif:spec:coolingCapacityCurve,float2_array,Cooling Capacity Curve Flow rate vs Cooling Capacity (5 points on curve required),,Required
+,,,,,,Required
+,,,,,,Required
+,,,,,,Required
+,,,,,,Required
+Reference_Facility_Coolant_Temperature,,aif:spec:referenceFacilityCoolantTemperature,float,Reference facility coolant temperature in Kelvin,,Required
+Reference_Technology_Coolant_Flow_Rate,,aif:spec:referenceTechnologyCoolantFlowRate,float,Reference technology coolant flow rate in LPM,,Required
+Reference_Secondary_Coolant_Temperature,,aif:spec:referenceSecondaryCoolantTemperature,float,Reference Secondary Coolant Temperature in Kelvin range,,Required
+Total_Heat_Dissipated,,aif:spec:totalHeatDissipated,float,Total heat dissipated [kW],,Required
+Filter_Size_Cooling_Capacity,,aif:spec:filterSizeCoolingCapacity,float,Filter size [μ] for Cooling Capacity,,Required
+Pump_Redundancy_Strategy_Cooling_Capacity,,aif:spec:pumpRedundancyStrategyCoolingCapacity,float,Pump redundancy strategy for Cooling Capacity,,Required
+Working_Fluid_Cooling_Capacity,,aif:spec:workingFluidCoolingCapacity,float,Working fluid for Cooling Capacity,,Required
+Nominal_Cooling_Capacity,,aif:spec:nominalCoolingCapacity,float,Nominal  Cooling Capacity,,Required
+Maximum_Cooling_Capacity,,aif:spec:maximumCoolingCapacity,float,Maximum  Cooling Capacity,,Required
+Nominal_Flow,,aif:spec:nominalFlow,float,Nominal Flow 2x Pump Running in cubic meter/second,,Required
+Maximum_Flow,,aif:spec:maximumFlow,float,Maximum Flow 3x Pump Running in cubic meter/second,,Required
+Pump_flow_Curve,,aif:spec:pumpFlowCurve,float2_array,Pump flow curve: (CMS vs KPa) (5 points on curve required),,Required
+,,,,,,Required
+,,,,,,Required
+,,,,,,Required
+,,,,,,Required
+Max_Speed,,aif:spec:maxSpeed,float,Max speed [Hz],,Required
+Rated_Speed,,aif:spec:ratedSpeed,float,Rated speed [Hz],,Required
+Number_Of_Pumps,,aif:spec:numberOfPumps,int,Number of pumps,,Required
+Maximum_Power_Consumption_2X_Pumps,,aif:spec:maximumPowerConsumption2XPumps,float,Maximum Power Consumption (2x Pumps) at maximum flow and external pressure drop,,Required
+Maximum_Power_Consumption_3X_Pumps,,aif:spec:maximumPowerConsumption3XPumps,float,Maximum Power Consumption (3x Pumps) at maximum flow and external pressure drop,,Required
+Filter_Size_Pumps,,aif:spec:filterSizePumps,string,Filter size [μ] for pumps,,Required
+Pump_Redundancy_Strategy_Pumps,,aif:spec:pumpRedundancyStrategyPumps,string,Pump redundancy strategy for pumps,,Required
+Working_Fluid_Pumps,,aif:spec:workingFluidPumps,string,Working fluid for pumps,,Required
+Wetted_Material_TCS,,aif:spec:wettedMaterialTcs,string,Wetted Material List for TCS,,Required
+Wetted_Material_FWS,,aif:spec:wettedMaterialFws,string,Wetted Material List for FWS,,Required
+Communication_1,,aif:spec:communication1,float,Communication1,,Required
+Communication_2,,aif:spec:communication2,float,Communication2,,Required
+Nominal_Voltage,,aif:spec:nominalVoltage,float,Electrical Nominal Voltage (V),,Required
+Current,,aif:spec:current,float,Electrical Current,,Required
+Frequency,,aif:spec:frequency,float,Electrical Frequency ,,Required
+Power_Rating,,aif:spec:powerRating,float,Electrical Power Rating in kw,,Required
+Power_Factor,,aif:spec:powerFactor,float,Electrical Power Factor,,Required
+Efficiency,,aif:spec:efficiency,float,Electrical Efficiency,,Required
+Wiring_Method,,aif:spec:wiringMethod,string,Wiring Method,,Required
+FWS_Supply_Piping_Connection,,aif:spec:fwsSupplyPipingConnection,float,FWS Supply piping connection in mm hygienic flanges top or bottom with Unique Id,,Required
+FWS_Return_Piping_Connection,,aif:spec:fwsReturnPipingConnection,float,FWS Return piping connection in mm hygienic flanges top or bottom with Unique Id,,Required
+TCS_Supply_Piping_Connection,,aif:spec:tcsSupplyPipingConnection,float,TCS Supply piping connection in mm hygienic flanges top or bottom with Unique Id,,Required
+TCS_Return_Piping_Connection,,aif:spec:tcsReturnPipingConnection,float,TCS Return piping connection in mm hygienic flanges top or bottom with Unique Id,,Required
+Primary_Filtration,,aif:spec:primaryFiltration,string,Primary Filtration External with bypass to enable cleaning,,Required
+Primary_Circuit_Volume,,aif:spec:primaryCircuitVolume,float,Primary Circuit Volume in Liters,,Required
+Secondary_Filtration,,aif:spec:secondaryFiltration,string,Secondary Filtration External with bypass to enable cleaning,,Required
+Secondary_Circuit_Volume,,aif:spec:secondaryCircuitVolume,float,Secondary Circuit Volume in Liters,,Required
+Rated_Voltage_Incoming_Power,,aif:spec:ratedVoltageIncomingPower,float,Rated Voltage Incoming Power,,Required
+Rated_Cable_Size,,aif:spec:ratedCableSize,string,Rated Cable Size,,Required
+Rated_Max_Power,,aif:spec:ratedMaxPower,float,Rated Max Power,,Required
+Incoming_Power_Feeds,,aif:spec:incomingPowerFeeds,float,Incoming power feeds,,Required
+Redundancy_Scheme,,aif:spec:redundancyScheme,string,Redundancy Scheme,,Required
+Power_Transfer_Device,,aif:spec:powerTransferDevice,float,Power Transfer Device,,Required
+Power_Transfer_Design,,aif:spec:powerTransferDesign,float,Power Transfer Design,,Required
+Breaker,,aif:spec:breaker,string,Breaker,,Required
+Fuse,,aif:spec:fuse,string,Fuse,,Required
+Disconnect,,aif:spec:disconnect,string,Disconnect,,Required
+Motor_Size,,aif:spec:motorSize,string,Motor/Pump Size,,Required
+Motor_Power_Info,,aif:spec:motorPowerInfo,float,Motor/Pump Power Info,,Required
+Rated_Voltage_Rotating_Equipment,,aif:spec:ratedVoltageRotatingEquipment,float,Rated Voltage Rotating Equipment,,Required
+Rated_HP,,aif:spec:ratedHp,string,Rated HP,,Required
+Power_Factor_Rotating_Equipment,,aif:spec:powerFactorRotatingEquipment,float,Power Factor Rotating Equipment,,Required
+Efficiency_Rotating_Equipment,,aif:spec:efficiencyRotatingEquipment,float,Efficiency of Rotating Equipment,,Required
+Auxiliary_Power_Source_And_Connections,,aif:spec:auxiliaryPowerSourceAndConnections,float,Auxiliary Power Source & Connections,,Required
+Control_Wires_For_External_Comm,,aif:spec:controlWiresForExternalComm,float,Control Wires for external comm,,Required
+Control_HMI,,aif:spec:controlHmi,string,Control HMI,,Required

@@ -1,0 +1,30 @@
+[project]
+name = "aif-pipeline-samples"
+version = "1.0.0"
+description = "CAD-to-USD asset processing pipeline — samples, presets, and tools"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "aif-pipeline",
+    "Flask>=2.3.0",
+    "Flask-CORS>=4.0.0",
+    "Flask-WTF>=1.2.0",
+    "PyYAML>=6.0",
+    "ruamel.yaml>=0.18.0",
+]
+
+[dependency-groups]
+docs = [
+    "sphinx>=7.0",
+    "myst-parser>=3.0",
+    "sphinx-copybutton>=0.5",
+    "sphinx-design>=0.5",
+    "sphinx-autobuild>=2024.0",
+    "nvidia-sphinx-theme>=0.0.9",
+    "pyyaml>=6.0",
+]
+
+[tool.uv.workspace]
+members = ["cli", "oav"]
+
+[tool.uv.sources]
+aif-pipeline = { workspace = true }

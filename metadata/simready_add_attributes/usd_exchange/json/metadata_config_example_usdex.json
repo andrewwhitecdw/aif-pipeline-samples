@@ -1,0 +1,257 @@
+{
+  "_comment": "USD Exchange Enhanced Version - Metadata Configuration Example",
+  "_comment2": "Apply with: python usd_add_metadata_attributes_usdex.py scene.usda --config metadata_config_example_usdex.json",
+  "_comment3": "This version showcases USDEX-specific features including coordinate space configuration",
+
+  "_features": {
+    "wildcard_patterns": "✅ Supports *, ?, ** for pattern matching",
+    "coordinate_space": "✅ NEW - Specify joint positions in local or world space",
+    "asset_validator": "✅ Built-in validation with --validate flag",
+    "usd_exchange_sdk": "✅ Optional SDK usage with --force-usdex-joints"
+  },
+
+  "_comment_patterns": "=== WILDCARD PATTERNS (USDEX Feature) ===",
+  "_pattern_examples": {
+    "*": "Matches any characters except /",
+    "?": "Matches exactly one character",
+    "**": "Matches any path segments including /"
+  },
+
+  "/World/Props/Toolbox/lock_??_obj_*/lock_??_mesh_*": {
+    "_comment": "Complex pattern matching for numbered components",
+    "physics": {
+      "mass": 0.02,
+      "centerofmass": [0.0, 0.0, 0.0],
+      "inertia": [0.00001, 0.00001, 0.00001],
+      "density": 800
+    },
+    "collision": {
+      "approximation": "convexHull",
+      "enabled": true
+    }
+  },
+
+  "/World/**/Handle*": {
+    "_comment": "Match any Handle at any depth",
+    "physics": {
+      "mass": 0.15,
+      "density": 950,
+      "dynamicFriction": 0.4,
+      "staticFriction": 0.5
+    }
+  },
+
+  "/World/Geometry/screw_?": {
+    "_comment": "Single-character wildcard for screws",
+    "physics": {
+      "mass": 0.001,
+      "density": 800
+    },
+    "wikidata": {
+      "id": "Q42634",
+      "label": "Screw"
+    }
+  },
+
+  "_comment_physics": "=== STANDARD PHYSICS PROPERTIES ===",
+
+  "/World/Props/Crate": {
+    "physics": {
+      "mass": 15.5,
+      "density": 950,
+      "centerofmass": [0.0, 0.0, 0.0],
+      "dynamicFriction": 0.5,
+      "staticFriction": 0.6,
+      "restitution": 0.2
+    },
+    "collision": {
+      "approximation": "boundingCube",
+      "enabled": true
+    }
+  },
+
+  "/World/Props/ComplexObject": {
+    "_comment": "SDF collision for high-quality contact (requires PhysxSchema)",
+    "collision": {
+      "approximation": "sdf",
+      "enabled": true,
+      "sdf_resolution": 256,
+      "sdf_narrow_band_thickness": 0.1
+    },
+    "physics": {
+      "mass": 10.0,
+      "density": 1200
+    }
+  },
+
+  "_comment_coordinate_space": "=== COORDINATE SPACE FEATURE (NEW IN USDEX) ===",
+  "_coordinate_space_info": {
+    "description": "Specify whether joint positions are in local or world coordinates",
+    "options": {
+      "local": "Positions relative to body origins (default)",
+      "world": "Absolute world positions"
+    },
+    "space_parameter": {
+      "Space.Body0": "Position relative to body0",
+      "Space.Body1": "Position relative to body1",
+      "Space.World": "Position in world coordinates"
+    },
+    "important": [
+      "Only provide ONE position (localPos0 OR localPos1)",
+      "SDK automatically computes the other position",
+      "No manual coordinate transformation needed"
+    ]
+  },
+
+  "_joints": [
+    {
+      "_comment": "LOCAL SPACE EXAMPLE - Only need ONE position!",
+      "_comment2": "SDK computes the other position automatically",
+      "path": "/World/Joints/DoorHinge_Local",
+      "type": "revolute",
+      "body0": "/World/Building/DoorFrame",
+      "body1": "/World/Building/Door",
+      "coordinate_space": "local",
+      "localPos0": [0.8, 0, 1.0],
+      "_explanation": "Joint is 0.8 right, 1.0 up from DoorFrame origin",
+      "_note": "No localPos1 needed - SDK computes it!",
+      "axis": "Y",
+      "lower_limit": 0,
+      "upper_limit": 90
+    },
+    {
+      "_comment": "WORLD SPACE EXAMPLE - Single world position",
+      "_comment2": "Only provide ONE position in world coordinates",
+      "path": "/World/Joints/MachineJoint_World",
+      "type": "revolute",
+      "body0": "/World/Machine/Base",
+      "body1": "/World/Machine/Arm",
+      "coordinate_space": "world",
+      "localPos0": [250.5, 150.0, 75.3],
+      "_explanation": "Joint is at world position (250.5, 150.0, 75.3)",
+      "_note": "SDK automatically computes both body-relative positions",
+      "axis": "Z",
+      "lower_limit": -180,
+      "upper_limit": 180
+    },
+    {
+      "_comment": "Using localPos1 instead - SDK handles it!",
+      "_comment2": "You can specify position relative to body1 instead of body0",
+      "path": "/World/Joints/RobotShoulder",
+      "type": "spherical",
+      "body0": "/World/Robot/UpperArm",
+      "body1": "/World/Robot/Torso",
+      "coordinate_space": "local",
+      "localPos1": [0.3, 0, 1.5],
+      "_explanation": "Joint is 0.3 right, 1.5 up from Torso origin",
+      "_note": "No localPos0 needed - SDK computes it from localPos1!",
+      "_benefit": "Choose whichever body is more convenient to measure from"
+    },
+    {
+      "_comment": "LOCAL SPACE - Drawer slider (procedural)",
+      "path": "/World/Joints/DrawerSlide",
+      "type": "prismatic",
+      "body0": "/World/Furniture/Cabinet",
+      "body1": "/World/Furniture/Drawer",
+      "coordinate_space": "local",
+      "localPos0": [0, -0.3, 0.5],
+      "_explanation": "Drawer attaches 0.3 down, 0.5 forward from cabinet origin",
+      "localPos1": [0, 0, -0.2],
+      "axis": "Z",
+      "lower_limit": 0,
+      "upper_limit": 0.4
+    },
+    {
+      "_comment": "DEFAULT (no coordinate_space) - Uses local",
+      "path": "/World/Joints/WheelAxle",
+      "type": "revolute",
+      "body0": "/World/Vehicle/Chassis",
+      "body1": "/World/Vehicle/Wheel_FL",
+      "localPos0": [-0.8, -0.3, 1.5],
+      "localPos1": [0, 0, 0],
+      "axis": "X",
+      "_note": "No coordinate_space specified, defaults to 'local'"
+    },
+    {
+      "_comment": "WORLD SPACE - Multiple joints at same world point",
+      "_scenario": "Three robot arms connect at world position (500, 200, 100)",
+      "path": "/World/Joints/TripleJunction",
+      "type": "fixed",
+      "body0": "/World/Robot/Arm1",
+      "body1": "/World/Robot/CentralHub",
+      "coordinate_space": "world",
+      "localPos0": [500, 200, 100],
+      "localPos1": [500, 200, 100],
+      "_benefit": "All arms reference same world point, no offset calculations"
+    },
+    {
+      "_comment": "MIXED EXAMPLE - Toolbox with mixed coordinate systems",
+      "_note": "You can mix coordinate spaces in the same config file",
+      "path": "/World/Joints/ToolboxHinge",
+      "type": "revolute",
+      "body0": "/World/Toolbox/Body",
+      "body1": "/World/Toolbox/Lid",
+      "coordinate_space": "local",
+      "localPos0": [0.2, 0.1, 0],
+      "localPos1": [0, 0, 0],
+      "axis": "Y",
+      "lower_limit": 0,
+      "upper_limit": 120,
+      "_next_joint": "See next joint for world-space lock position"
+    },
+    {
+      "_comment": "Toolbox lock - using world space for precise placement",
+      "path": "/World/Joints/ToolboxLock",
+      "type": "fixed",
+      "body0": "/World/Toolbox/Body",
+      "body1": "/World/Toolbox/Lock",
+      "coordinate_space": "world",
+      "localPos0": [100.5, 50.2, 25.1],
+      "localPos1": [100.5, 50.2, 25.1],
+      "_explanation": "Lock mechanism at exact world coordinates"
+    }
+  ],
+
+  "_comment_validation": "=== ASSET VALIDATOR OPTIONS (USDEX Feature) ===",
+  "_validation_usage": {
+    "basic": "python usd_add_metadata_attributes_usdex.py scene.usda --config this_file.json --validate",
+    "categories": "--validate --validate-categories Basic Physics",
+    "specific_rules": "--validate --validate-rules ExtentsChecker PhysicsJointChecker",
+    "verbose": "--validate --validate-verbose",
+    "disable_rules": "--validate --validate-disable ManifoldChecker"
+  },
+
+  "_comment_usd_exchange": "=== USD EXCHANGE SDK OPTIONS ===",
+  "_usd_exchange_info": {
+    "force_sdk_joints": "--force-usdex-joints",
+    "description": "Uses USD Exchange SDK for joint creation (experimental)",
+    "note": "SDK handles world-space transforms automatically when coordinate_space is set"
+  },
+
+  "_workflow_examples": {
+    "cad_import": {
+      "description": "Importing from CAD with world-space pivots",
+      "approach": "Use coordinate_space: 'world' for all joints",
+      "benefit": "No coordinate transformation needed"
+    },
+    "procedural": {
+      "description": "Building scene procedurally",
+      "approach": "Use coordinate_space: 'local' (or omit)",
+      "benefit": "Think in terms of offsets from origins"
+    },
+    "hybrid": {
+      "description": "Mix of CAD and procedural",
+      "approach": "Use appropriate coordinate_space per joint",
+      "benefit": "Maximum flexibility"
+    }
+  },
+
+  "_testing": {
+    "test_command": "python usd_add_metadata_attributes_usdex.py test.usda --config metadata_config_example_usdex.json --force-usdex-joints",
+    "expected_output": [
+      "[INFO] Using world-space coordinates from config",
+      "[INFO] Using local-space coordinates from config",
+      "[INFO] Computed localPos0 from world: [x, y, z]"
+    ]
+  }
+}

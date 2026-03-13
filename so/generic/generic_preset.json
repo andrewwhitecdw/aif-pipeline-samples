@@ -1,0 +1,107 @@
+[
+    {
+        "operation": "editStageMetrics",
+        "metersPerUnit": 1.0,
+        "upAxis": 2,
+        "collapseXforms": false,
+        "ignoreKitCameras": true
+    },
+    {
+        "operation": "pythonScript",
+        "python": "aW1wb3J0IG9zCgpsaWJfcGF0aCA9IG9zLnBhdGguam9pbihvcy5lbnZpcm9uWyJBSUZfUElQRUxJTkVfU0FNUExFU19ST09UIl0sICJzbyIsICJnZW5lcmljIiwgImxpYiIpCmZpbGUgPSBvcy5wYXRoLmpvaW4obGliX3BhdGgsICJkZWR1cGxpY2F0ZV9oaWVyYXJjaGllc19ieV9kaXNwbGF5X25hbWUucHkiKQoKZXhlYyhjb21waWxlKG9wZW4oZmlsZSkucmVhZCgpLCBmaWxlLCAnZXhlYycpKQpwcm9jZXNzX2R1cGxpY2F0ZV9oaWVyYXJjaGllcygpCgojIE90aGVyIG9wdGlvbnMKI3Byb2Nlc3NfZHVwbGljYXRlX2hpZXJhcmNoaWVzKHVzZV9wYXlsb2Fkcz1UcnVlKQojIHByb2Nlc3NfZHVwbGljYXRlX2hpZXJhcmNoaWVzKAojICAgICB1c2VfcGF5bG9hZHM9VHJ1ZSwKIyAgICAgZGVidWdfb3V0cHV0PSJoaWVyYXJjaGllc19kZWJ1Zy5qc29uIiwKIyAgICAgdmVyYm9zZT1UcnVlCiMgKQ=="
+    },
+    {
+        "operation": "meshCleanup",
+        "paths": [],
+        "mergeVertices": true,
+        "tolerance": 0.0,
+        "mergeBoundaries": true,
+        "mergeNeighbors": true,
+        "contractDegenerateEdges": true,
+        "removeDegenerateFaces": true,
+        "removeIsolatedVertices": true,
+        "removeDuplicateFaces": true,
+        "makeManifold": false
+    },
+    {
+        "operation": "decimateMeshes",
+        "paths": [],
+        "reductionFactor": 0.0,
+        "maxMeanError": 0.0001,
+        "guideDecimation": 0,
+        "pinBoundaries": true,
+        "allowCutAndGlue": false,
+        "cpuVertexCountThreshold": 100000,
+        "gpuVertexCountThreshold": 500000
+    },
+    {
+        "operation": "generateNormals",
+        "paths": [],
+        "sharpnessAngle": 60.0,
+        "replaceExisting": true,
+        "binding": 0,
+        "weightmode": 0,
+        "gpuThreshold": 500000
+    },
+    {
+        "operation": "optimizeMaterials",
+        "materialPrimPaths": [],
+        "optimizeMaterialsMode": 2,
+        "materialsPath": "/World/Looks",
+        "analysisCheckPrimvars": true
+    },
+    {
+        "operation": "deduplicateGeometry",
+        "meshPrimPaths": [],
+        "tolerance": 0.0010000000474974513,
+        "duplicateMethod": 2,
+        "ignoreAttributes": [],
+        "fuzzy": true,
+        "allowScaling": false,
+        "considerDeepTransforms": true,
+        "useGpu": true
+    },
+    {
+        "operation": "pruneLeaves",
+        "paths": [],
+        "pruneMode": 1,
+        "filterInactive": false
+    },
+    {
+        "operation": "optimizePrimvars",
+        "paths": [],
+        "primvars": [],
+        "mode": 1,
+        "simplify": true,
+        "removeIfBound": false,
+        "primvarPaths": []
+    },
+    {
+        "operation": "optimizeMaterials",
+        "materialPrimPaths": [],
+        "optimizeMaterialsMode": 0,
+        "materialsPath": "/World/Looks",
+        "analysisCheckPrimvars": true
+    },
+    {
+        "operation": "pythonScript",
+        "python": "aW1wb3J0IG9zCgpsaWJfcGF0aCA9IG9zLnBhdGguam9pbihvcy5lbnZpcm9uWyJBSUZfUElQRUxJTkVfU0FNUExFU19ST09UIl0sICJzbyIsICJnZW5lcmljIiwgImxpYiIpCmZpbGUgPSBvcy5wYXRoLmpvaW4obGliX3BhdGgsICJ2YWxpZGF0ZV9maXhfbWF0ZXJpYWxfYmluZGluZ19hcGkucHkiKQoKZXhlYyhjb21waWxlKG9wZW4oZmlsZSkucmVhZCgpLCBmaWxlLCAnZXhlYycpKQp2YWxpZGF0ZV9hbmRfZml4X21hdGVyaWFsX2JpbmRpbmdfYXBpcygp"
+    },
+    {
+        "operation": "removeSmallGeometry",
+        "paths": [],
+        "removeMethod": 1,
+        "detectionMethod": 0,
+        "threshold": 0.0
+    },
+    {
+        "operation": "pruneLeaves",
+        "paths": [],
+        "pruneMode": 1,
+        "filterInactive": false
+    },
+    {
+        "operation": "computeExtents",
+        "paths": []
+    }
+]

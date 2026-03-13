@@ -1,0 +1,46 @@
+[
+  {
+    "operation": "editStageMetrics",
+    "metersPerUnit": 1.0,
+    "upAxis": 2,
+    "collapseXforms": false,
+    "ignoreKitCameras": true
+  },
+  {
+    "operation": "meshCleanup",
+    "paths": [],
+    "mergeVertices": true,
+    "tolerance": 0.0,
+    "mergeBoundaries": true,
+    "mergeNeighbors": true,
+    "contractDegenerateEdges": true,
+    "removeDegenerateFaces": true,
+    "removeIsolatedVertices": true,
+    "removeDuplicateFaces": true,
+    "makeManifold": false
+  },
+  {
+    "operation": "decimateMeshes",
+    "paths": [],
+    "reductionFactor": 0.0,
+    "maxMeanError": 0.0001,
+    "guideDecimation": 0,
+    "pinBoundaries": true,
+    "allowCutAndGlue": false,
+    "cpuVertexCountThreshold": 100000,
+    "gpuVertexCountThreshold": 500000
+  },
+  {
+    "operation": "generateNormals",
+    "paths": [],
+    "sharpnessAngle": 60.0,
+    "replaceExisting": true,
+    "binding": 0,
+    "weightmode": 0,
+    "gpuThreshold": 500000
+  },
+  {
+    "operation": "computeExtents",
+    "paths": []
+  }
+]

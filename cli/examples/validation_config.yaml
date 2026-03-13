@@ -1,0 +1,87 @@
+# USD Asset Validation Configuration
+# This file demonstrates configuration options for the validate.py script
+
+validation:
+  # Paths (update these to match your installation)
+  kit_path: "C:/Users/YourUsername/AppData/Local/ov/pkg/code-2024.3.0/kit/kit.exe"
+  validator_version: "1.7.1"
+  so_validator_version: "109.0.2"  # Optional: Scene Optimizer validators version
+  
+  # =============================
+  # Validation Mode Configuration
+  # =============================
+  # Choose ONE mode: 'standard', 'fine-grained', or 'feature'
+  
+  # --- Standard Mode (Default) ---
+  # Fast, category-based validation with all checks in one Kit process
+  mode: "standard"
+  
+  # --- Fine-Grained Mode ---
+  # Runs each validation rule as a separate process for detailed per-rule timing
+  # Much slower but provides comprehensive performance diagnostics
+  # mode: "fine-grained"
+  
+  # --- Feature Mode ---
+  # Validates against a specific feature (e.g., minimal_placeable_visual)
+  # Uses the Asset Validator's feature registry
+  # mode: "feature"
+  
+  # =============================
+  # Feature Mode Settings (only applies when mode: "feature")
+  # =============================
+  feature:
+    name: "minimal_placeable_visual"  # Feature name
+    version: "1.0.0"                  # Feature version
+    predicate: "Any"                  # Severity filter: Any, IsError, IsWarning, IsFailure
+  
+  # =============================
+  # General Validation Settings
+  # =============================
+  
+  # Number of concurrent processes for batch validation
+  num_concurrent: 10
+  
+  # Timeout per file in seconds
+  timeout: 600
+  
+  # Skip files that already have validation results
+  skip_existing: false
+  
+  # Enable fix mode (apply automatic fixes)
+  fix: false
+  
+  # CSV output settings (optional)
+  # csv_output: "validation_results.csv"
+  
+  # =============================
+  # Geometry Filtering (Standard mode only, ignored in feature mode)
+  # =============================
+  # If true: only run Omni:Geometry checks if native geometry is detected
+  # If false: always run Omni:Geometry checks
+  native_geometry_filter: true
+
+# =============================
+# Usage Examples
+# =============================
+#
+# 1. Standard validation with config:
+#    python validate.py input.usd output/ --config validation_config.yaml
+#
+# 2. Feature validation (override config with CLI):
+#    python validate.py input.usd output/ --config validation_config.yaml --feature minimal_placeable_visual
+#
+# 3. Fine-grained validation with config:
+#    Set mode: "fine-grained" in this file, then:
+#    python validate.py input.usd output/ --config validation_config.yaml
+#
+# 4. Command-line args override config:
+#    python validate.py input.usd output/ --config validation_config.yaml --timeout 300
+#
+# =============================
+# Notes
+# =============================
+#
+# - Command-line arguments always take precedence over config file settings
+# - Feature mode is NOT compatible with fine-grained mode
+# - Feature mode ignores native_geometry_filter (uses feature-defined rules)
+# - Update kit_path and validator_version to match your installation

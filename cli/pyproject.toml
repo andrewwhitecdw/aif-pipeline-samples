@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aif-pipeline"
+version = "1.0.0"
+description = "Unified CLI tool for CAD-to-USD asset processing pipeline"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = {text = "MIT"}
+authors = [
+    {name = "AIF Team"}
+]
+dependencies = [
+    "click>=8.1.0",
+    "pyyaml>=6.0",
+    "rich>=13.0.0",
+    "aiofiles>=23.0.0",
+    "tqdm>=4.65.0",
+    "usd-core>=23.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black",
+    "mypy",
+    "ruff"
+]
+
+[project.scripts]
+aif-pipeline = "aif_pipeline.cli:main"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+

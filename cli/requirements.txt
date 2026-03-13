@@ -1,0 +1,10 @@
+# AIF Pipeline CLI Requirements
+
+click>=8.1.0           # CLI framework
+pyyaml>=6.0            # Config file parsing
+rich>=13.0.0           # Beautiful terminal output
+pathlib2>=2.3.7        # Enhanced path handling (backport for older Python)
+tqdm>=4.65.0           # Progress bars for batch processing scripts
+aiofiles>=23.0.0       # Async file operations for concurrent scripts
+usd-core>=23.11        # USD Python bindings (pxr module)
+

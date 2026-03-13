@@ -1,0 +1,779 @@
+#usda 1.0
+(
+    defaultPrim = "XDU1350"
+)
+
+over "XDU1350"
+{
+    custom float aif:core:accessibilityRequirement = 914 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Service clearance in mm [AIF-MANAGED]"
+    )
+    custom string aif:core:assetClass = "CDU" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Class of AI Factory Equipment [AIF-MANAGED]"
+    )
+    custom string aif:core:assetCreationDate = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Creation Date of Revision of Asset ISO 8601 format (YYYY-MM-DD) [AIF-MANAGED]"
+    )
+    custom string aif:core:assetDescription = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Human Readable Description of Asset [AIF-MANAGED]"
+    )
+    custom string aif:core:assetValidatorVersion = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Asset Validator version [AIF-MANAGED]"
+    )
+    custom string aif:core:assetVersion = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Design Revision of Digital Twin Asset [AIF-MANAGED]"
+    )
+    custom string aif:core:connectsToModelDocumentation = "https://www.vertiv.com/en-us/products-catalog/thermal-management/high-density-solutions/liebert-xdu1350-coolant-distribution-unit/" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Url to online documentation [AIF-MANAGED]"
+    )
+    custom float aif:core:depth = 1243 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment depth in mm [AIF-MANAGED]"
+    )
+    custom float aif:core:height = 2069 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment height in mm [AIF-MANAGED]"
+    )
+    custom float aif:core:installationClearance = 914 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Installation Clearance in mm [AIF-MANAGED]"
+    )
+    custom string aif:core:manufacturer = "Vertiv" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment manufacturer name [AIF-MANAGED]"
+    )
+    custom string aif:core:modelNumber = "XDU1350" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment model number [AIF-MANAGED]"
+    )
+    custom vector3f aif:core:overallGeometryDimensions = (900, 1243, 2069) (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Overall Geometry (WxDxH) (metric) [AIF-MANAGED]"
+    )
+    custom string aif:core:sceneOptimizerVersion = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Scene Optimizer version [AIF-MANAGED]"
+    )
+    custom float aif:core:weight = 650 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment weight in kilograms [AIF-MANAGED]"
+    )
+    custom float aif:core:width = 900 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment width in mm [AIF-MANAGED]"
+    )
+    custom float aif:spec:auxiliaryPowerSourceAndConnections = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Auxiliary Power Source & Connections [AIF-MANAGED]"
+    )
+    custom string aif:spec:breaker = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Breaker [AIF-MANAGED]"
+    )
+    custom float aif:spec:communication1 = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Communication1 [AIF-MANAGED]"
+    )
+    custom float aif:spec:communication2 = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Communication2 [AIF-MANAGED]"
+    )
+    custom string aif:spec:controlHmi = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Control HMI [AIF-MANAGED]"
+    )
+    custom float aif:spec:controlWiresForExternalComm = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Control Wires for external comm [AIF-MANAGED]"
+    )
+    custom float[] aif:spec:coolingCapacityCurve = [] (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Cooling Capacity Curve Flow rate vs Cooling Capacity (5 points on curve required) [AIF-MANAGED]"
+    )
+    custom string aif:spec:coolingType = "Chilled Water system" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Primary Cooling type: Water/Glycol [AIF-MANAGED]"
+    )
+    custom float aif:spec:current = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Current [AIF-MANAGED]"
+    )
+    custom string aif:spec:disconnect = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Disconnect [AIF-MANAGED]"
+    )
+    custom float aif:spec:efficiency = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Efficiency [AIF-MANAGED]"
+    )
+    custom float aif:spec:efficiencyRotatingEquipment = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Efficiency of Rotating Equipment [AIF-MANAGED]"
+    )
+    custom float aif:spec:filterSizeCoolingCapacity = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Filter size [ÃŽÂ¼] for Cooling Capacity [AIF-MANAGED]"
+    )
+    custom string aif:spec:filterSizePumps = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Filter size [ÃŽÂ¼] for pumps [AIF-MANAGED]"
+    )
+    custom float aif:spec:frequency = 60 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Frequency [AIF-MANAGED]"
+    )
+    custom string aif:spec:fuse = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Fuse [AIF-MANAGED]"
+    )
+    custom float aif:spec:fwsReturnPipingConnection = 100 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "FWS Return piping connection in mm hygienic flanges top or bottom with Unique Id [AIF-MANAGED]"
+    )
+    custom float aif:spec:fwsSupplyPipingConnection = 100 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "FWS Supply piping connection in mm hygienic flanges top or bottom with Unique Id [AIF-MANAGED]"
+    )
+    custom float aif:spec:incomingPowerFeeds = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Incoming power feeds [AIF-MANAGED]"
+    )
+    custom float aif:spec:maximumCoolingCapacity = 2912 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Maximum  Cooling Capacity [AIF-MANAGED]"
+    )
+    custom float aif:spec:maximumFlow = 0.03 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Maximum Flow 3x Pump Running in cubic meter/second [AIF-MANAGED]"
+    )
+    custom float aif:spec:maximumPowerConsumption2XPumps = 13.7 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Maximum Power Consumption (2x Pumps) at maximum flow and external pressure drop [AIF-MANAGED]"
+    )
+    custom float aif:spec:maximumPowerConsumption3XPumps = 20.5 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Maximum Power Consumption (3x Pumps) at maximum flow and external pressure drop [AIF-MANAGED]"
+    )
+    custom float aif:spec:maxSpeed = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Max speed [Hz] [AIF-MANAGED]"
+    )
+    custom float aif:spec:motorPowerInfo = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Motor/Pump Power Info [AIF-MANAGED]"
+    )
+    custom string aif:spec:motorSize = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Motor/Pump Size [AIF-MANAGED]"
+    )
+    custom string aif:spec:mountStyle = "In Row" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Mount Style: In Row, In Rack [AIF-MANAGED]"
+    )
+    custom float aif:spec:nominalCoolingCapacity = 1368 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Nominal  Cooling Capacity [AIF-MANAGED]"
+    )
+    custom float aif:spec:nominalFlow = 0.2 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Nominal Flow 2x Pump Running in cubic meter/second [AIF-MANAGED]"
+    )
+    custom float aif:spec:nominalVoltage = 480 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Nominal Voltage [AIF-MANAGED]"
+    )
+    custom int aif:spec:numberOfPumps = 3 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Number of pumps [AIF-MANAGED]"
+    )
+    custom float aif:spec:powerFactor = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Power Factor [AIF-MANAGED]"
+    )
+    custom float aif:spec:powerFactorRotatingEquipment = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Power Factor Rotating Equipment [AIF-MANAGED]"
+    )
+    custom float aif:spec:powerRating = 2300 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Power Rating in kw [AIF-MANAGED]"
+    )
+    custom float aif:spec:powerTransferDesign = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Power Transfer Design [AIF-MANAGED]"
+    )
+    custom float aif:spec:powerTransferDevice = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Power Transfer Device [AIF-MANAGED]"
+    )
+    custom float aif:spec:primaryCircuitVolume = 83.27 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Primary Circuit Volume in Liters [AIF-MANAGED]"
+    )
+    custom string aif:spec:primaryFiltration = "500" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Primary Filtration External with bypass to enable cleaning [AIF-MANAGED]"
+    )
+    custom float[] aif:spec:pumpFlowCurve = [] (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Pump flow curve: (CMS vs KPa) (5 points on curve required) [AIF-MANAGED]"
+    )
+    custom float aif:spec:pumpRedundancyStrategyCoolingCapacity = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Pump redundancy strategy for Cooling Capacity [AIF-MANAGED]"
+    )
+    custom string aif:spec:pumpRedundancyStrategyPumps = "N+1" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Pump redundancy strategy for pumps [AIF-MANAGED]"
+    )
+    custom string aif:spec:ratedCableSize = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Rated Cable Size [AIF-MANAGED]"
+    )
+    custom string aif:spec:ratedHp = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Rated HP [AIF-MANAGED]"
+    )
+    custom float aif:spec:ratedMaxPower = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Rated Max Power [AIF-MANAGED]"
+    )
+    custom float aif:spec:ratedSpeed = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Rated speed [Hz] [AIF-MANAGED]"
+    )
+    custom float aif:spec:ratedVoltageIncomingPower = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Rated Voltage Incoming Power [AIF-MANAGED]"
+    )
+    custom float aif:spec:ratedVoltageRotatingEquipment = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Rated Voltage Rotating Equipment [AIF-MANAGED]"
+    )
+    custom string aif:spec:redundancyScheme = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Redundancy Scheme [AIF-MANAGED]"
+    )
+    custom float aif:spec:referenceFacilityCoolantTemperature = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Reference facility coolant temperature in Kelvin [AIF-MANAGED]"
+    )
+    custom float aif:spec:referenceSecondaryCoolantTemperature = 283.15 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Reference Secondary Coolant Temperature in Kelvin range [AIF-MANAGED]"
+    )
+    custom float aif:spec:referenceTechnologyCoolantFlowRate = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Reference technology coolant flow rate in LPM [AIF-MANAGED]"
+    )
+    custom float aif:spec:secondaryCircuitVolume = 109.76 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Secondary Circuit Volume in Liters [AIF-MANAGED]"
+    )
+    custom string aif:spec:secondaryFiltration = "50" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Secondary Filtration External with bypass to enable cleaning [AIF-MANAGED]"
+    )
+    custom float aif:spec:tcsReturnPipingConnection = 100 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "TCS Return piping connection in mm hygienic flanges top or bottom with Unique Id [AIF-MANAGED]"
+    )
+    custom float aif:spec:tcsSupplyPipingConnection = 100 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "TCS Supply piping connection in mm hygienic flanges top or bottom with Unique Id [AIF-MANAGED]"
+    )
+    custom float aif:spec:totalHeatDissipated = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Total heat dissipated [kW] [AIF-MANAGED]"
+    )
+    custom string aif:spec:wettedMaterialFws = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Wetted Material List for FWS [AIF-MANAGED]"
+    )
+    custom string aif:spec:wettedMaterialTcs = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Wetted Material List for TCS [AIF-MANAGED]"
+    )
+    custom string aif:spec:wiringMethod = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Wiring Method [AIF-MANAGED]"
+    )
+    custom float aif:spec:workingFluidCoolingCapacity = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Working fluid for Cooling Capacity [AIF-MANAGED]"
+    )
+    custom string aif:spec:workingFluidPumps = "Water/Glycol" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Working fluid for pumps [AIF-MANAGED]"
+    )
+}
+

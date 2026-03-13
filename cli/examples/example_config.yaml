@@ -1,0 +1,105 @@
+# AIF Pipeline Configuration Example
+# Copy this file to ~/.aif-pipeline/config.yaml or ./aif-pipeline.yaml
+
+# Kit Configuration
+kit:
+  # Path to Kit executable
+  path: "D:/build/109.0/kit-app-template/_build/windows-x86_64/release/kit/kit.exe"
+  
+  # Kit release directory
+  release_dir: "D:/build/109.0/kit-app-template/_build/windows-x86_64/release"
+  
+  # Kit application file
+  app: "my_company.my_usd_composer.kit"
+  
+  # CAD converter version
+  cad_version: "507.1.3+109.0.0.u81f"
+
+# CAD Conversion Settings
+conversion:
+  # Converter specification file
+  # If not set, falls back to repo default: scripts/data/creo_spec.json
+  spec: null  # e.g., "D:/specs/my_converter_spec.json"
+  
+  # Number of concurrent conversion processes
+  concurrent: 64
+  
+  # Timeout per file in seconds (2 hours)
+  timeout: 7200
+  
+  # Skip files that already have converted outputs
+  skip_existing: false
+
+# Scene Optimization Settings
+optimization:
+  # Default preset file (relative to aif-pipeline-samples root)
+  preset: "../so/generic/generic_preset.json"
+  
+  # Number of concurrent optimization processes
+  concurrent: 4
+  
+  # Timeout per file in seconds (1 hour)
+  timeout: 3600
+  
+  # Skip files where output already exists
+  skip_existing: false
+  
+  # Inject native mesh paths into preset dynamically
+  # This extracts mesh paths from each USD file and injects them into the preset
+  dynamic_preset: false
+
+# Validation Settings
+validation:
+  # Number of concurrent validation processes
+  concurrent: 10
+  
+  # Enable CSV output for validation results (default: true for CLI)
+  csv_output: true
+  
+  # Timeout per file in seconds (2 hours)
+  timeout: 7200
+  
+  # Skip files that already have validation reports
+  skip_existing: false
+  
+  # Apply fixes for validation errors automatically
+  fix: false
+  
+  # Report format (text or csv)
+  report_format: "text"
+  
+  # Asset validator version (auto-detect if not specified)
+  validator_version: null  # e.g., "1.7.1"
+  
+  # Scene Optimizer validators version (optional, enables additional validation checks)
+  so_validator_version: null  # e.g., "109.0.2"
+  
+  # Fine-grained mode: run each validation rule as a separate process
+  # Provides accurate per-rule timing but is slower overall
+  # Useful for diagnosing which rules are slow or hanging
+  fine_grained: false
+  
+  # Timeout per rule in seconds (only used in fine-grained mode)
+  timeout_per_rule: 600
+  
+  # Native geometry filter: only run Omni:Geometry checks if native geometry detected
+  # Set to false to always run geometry checks regardless of native geometry
+  native_geometry_filter: true
+
+# Metadata Settings
+metadata:
+  # Default metadata types to apply
+  types:
+    - core
+    - electrical
+  
+  # Default prim name for metadata
+  default_prim: "Root"
+
+# Project Information (optional)
+project:
+  name: "My Factory Assets"
+  version: "1.0"
+  description: "Factory floor asset processing pipeline"
+
+

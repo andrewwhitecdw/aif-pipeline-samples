@@ -1,0 +1,13 @@
+# AIF Asset Processor - Python Dependencies
+
+# Web server
+Flask>=2.3.0
+Flask-CORS>=4.0.0
+Flask-WTF>=1.2.0
+
+# Config file parsing
+PyYAML>=6.0
+ruamel.yaml>=0.18.0  # Preserves comments when editing YAML
+
+# OAV validation & documentation
+uv>=0.4.0

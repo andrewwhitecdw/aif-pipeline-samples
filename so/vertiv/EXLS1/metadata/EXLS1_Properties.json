@@ -1,0 +1,251 @@
+{
+    "properties": {
+        "aif:core:manufacturer": {
+            "type": "string",
+            "value": "Vertiv",
+            "description": "Equipment manufacturer name"
+        },
+        "aif:core:modelNumber": {
+            "type": "string",
+            "value": "Liebert EXL S1",
+            "description": "Equipment model number"
+        },
+        "aif:core:overallGeometryDimensions": {
+            "type": "float3",
+            "value": [
+                2654.0,
+                914.0,
+                2009.0
+            ],
+            "description": "Overall Geometry (WxDxH) (metric)"
+        },
+        "aif:core:weight": {
+            "type": "float",
+            "value": 2117.0,
+            "description": "Equipment weight in kilograms"
+        },
+        "aif:core:height": {
+            "type": "float",
+            "value": 2009.0,
+            "description": "Equipment height in mm"
+        },
+        "aif:core:width": {
+            "type": "float",
+            "value": 2654.0,
+            "description": "Equipment width in mm"
+        },
+        "aif:core:depth": {
+            "type": "float",
+            "value": 914.0,
+            "description": "Equipment depth in mm"
+        },
+        "aif:core:installationClearance": {
+            "type": "float",
+            "value": 2000.0,
+            "description": "Installation Clearance in mm"
+        },
+        "aif:core:accessibilityRequirement": {
+            "type": "float",
+            "value": 1500.0,
+            "description": "Service clearance in mm"
+        },
+        "aif:core:assetVersion": {
+            "type": "string",
+            "value": "",
+            "description": "Design Revision of Digital Twin Asset"
+        },
+        "aif:core:assetClass": {
+            "type": "string",
+            "value": "UPS",
+            "description": "Class of AI Factory Equipment"
+        },
+        "aif:core:sceneOptimizerVersion": {
+            "type": "string",
+            "value": "",
+            "description": "Scene Optimizer version"
+        },
+        "aif:core:assetValidatorVersion": {
+            "type": "string",
+            "value": "",
+            "description": "Asset Validator version"
+        },
+        "aif:core:assetDescription": {
+            "type": "string",
+            "value": "",
+            "description": "Human Readable Description of Asset"
+        },
+        "aif:core:connectsToModelDocumentation": {
+            "type": "string",
+            "value": "https://www.vertiv.com/en-in/products-catalog/critical-power/uninterruptible-power-supplies-ups/liebert-exl-s1-1000-1200kvakw/",
+            "description": "Url to online documentation"
+        },
+        "aif:core:assetCreationDate": {
+            "type": "string",
+            "value": "",
+            "description": "Creation Date of Revision of Asset ISO 8601 format (YYYY-MM-DD)"
+        },
+        "aif:spec:upsRating": {
+            "type": "float",
+            "value": 1200.0,
+            "description": "UPS Rating in KW"
+        },
+        "aif:spec:outputActivePower": {
+            "type": "float",
+            "value": 1200.0,
+            "description": "Output Active Power at 104degF (kW)"
+        },
+        "aif:spec:electricalInputVoltage": {
+            "type": "float",
+            "value": 480.0,
+            "description": "Electrical Nominal Voltage in V"
+        },
+        "aif:spec:electricalCurrent": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Electrical Current"
+        },
+        "aif:spec:inputCurrentDistortion": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Input Current Distortion (THDi) at Nominal Voltage at Full Load"
+        },
+        "aif:spec:electricalInputFrequency": {
+            "type": "float",
+            "value": 60.0,
+            "description": "Electrical Input Frequency in HZ"
+        },
+        "aif:spec:electricalInputPhase": {
+            "type": "int",
+            "value": 3,
+            "description": "Electrical Input Phase"
+        },
+        "aif:spec:inputPowerFactor": {
+            "type": "float",
+            "value": 0.99,
+            "description": "Electrical Power Factor"
+        },
+        "aif:spec:electricalPowerWalkIn": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Power Walk-in (seconds)"
+        },
+        "aif:spec:batteryType": {
+            "type": "string",
+            "value": "Lithium ion, VRLA",
+            "description": "Battery Type"
+        },
+        "aif:spec:batteryFloatVoltage": {
+            "type": "float",
+            "value": 540.0,
+            "description": "Battery Float Voltage"
+        },
+        "aif:spec:dcRippleVoltage": {
+            "type": "float",
+            "value": 0.0,
+            "description": "DC Ripple at Float Voltage"
+        },
+        "aif:spec:nominalBatteryBus": {
+            "type": "string",
+            "value": "480 V",
+            "description": "Nominal Battery Bus"
+        },
+        "aif:spec:temperatureCompensatedBatteryCharging": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Temperature Compensated Battery Charging"
+        },
+        "aif:spec:loadPowerFactor": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Load Power Factor Supported (Without Derating)"
+        },
+        "aif:spec:outputVoltage": {
+            "type": "float",
+            "value": 480.0,
+            "description": "Output Voltage"
+        },
+        "aif:spec:electricalOutputFrequency": {
+            "type": "float",
+            "value": 60.0,
+            "description": "Electrical Output Frequency in HZ"
+        },
+        "aif:spec:electricalOutputPhase": {
+            "type": "int",
+            "value": 3,
+            "description": "Electrical Output Phase"
+        },
+        "aif:spec:outputThdNominalVoltage": {
+            "type": "float",
+            "value": 1.5,
+            "description": "Output THD at Nominal Voltage at RMS value"
+        },
+        "aif:spec:outputThdNominalVoltageWithNonLinearLoad": {
+            "type": "float",
+            "value": 5.0,
+            "description": "Output THD at Nominal Voltage including a 100kVA Non Linear Load per IEC 6204 at RMS value"
+        },
+        "aif:spec:transientRecoveryLoad": {
+            "type": "string",
+            "value": "4%",
+            "description": "Translent Recovery 100 Load Step"
+        },
+        "aif:spec:voltageDisplacement": {
+            "type": "float",
+            "value": 120.0,
+            "description": "Voltage Displacement"
+        },
+        "aif:spec:overloadAtNominalVoltage": {
+            "type": "float",
+            "value": 110.0,
+            "description": "Overload at Nominal Voltage and 77degF (25degC)"
+        },
+        "aif:spec:upsEnclosureClass": {
+            "type": "string",
+            "value": "IP 20",
+            "description": "UPS Enclosure Class with and without front door open"
+        },
+        "aif:spec:color": {
+            "type": "string",
+            "value": "Black, RAL 7021",
+            "description": "Color"
+        },
+        "aif:spec:operatingTemperature": {
+            "type": "float",
+            "value": 273.15,
+            "description": "Operating Temperature in degC"
+        },
+        "aif:spec:relativeHumidity": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Relative Humidity non-condensing"
+        },
+        "aif:spec:operatingAltitude": {
+            "type": "float",
+            "value": 1005.84,
+            "description": "Operating Altitude without derating"
+        },
+        "aif:spec:communicationOptions": {
+            "type": "float",
+            "value": 0.0,
+            "description": "Communication Options"
+        },
+        "aif:spec:cardCompatibility": {
+            "type": "string",
+            "value": "IS-UNITY-DP, IS-485EXI",
+            "description": "Card Compatibility"
+        },
+        "aif:spec:protocolsAvailable": {
+            "type": "string",
+            "value": "MODBUS-IP, MODBUS-485, BACNET-IP, BACNET-MSTP, SNMP, HTTP, LIFE Services",
+            "description": "Protocols Available"
+        }
+    },
+    "metadata": {
+        "description": "AI Factory properties for Vertiv Liebert EXL S1 UPS",
+        "version": "0.1.0",
+        "namespace": "aif",
+        "created": "2026-01-22",
+        "updated": "2026-02-04",
+        "equipment_type": "UPS"
+    }
+}

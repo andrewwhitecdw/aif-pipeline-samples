@@ -1,0 +1,23 @@
+{
+    "bOptimize": false,
+    "dMetersPerUnit": 0.0,
+    "convertCurves": false,
+    "instancingStyle": 0,
+    "layerFilterStyle": 1,
+    "materialType": 1,
+    "overrideTessellationGeometry": false,
+    "overrideTessellationParameters": false,
+    "fallbackTessParamAngular": 0.0,
+    "fallbackTessParamChordal": 0.0,
+    "fallbackTessParamHoleRemovalFraction": 0.0,
+    "fallbackTessParamLength": 0.0,
+    "fallbackTessParamMaxAspect": 0.0,
+    "fallbackTessParamMinAngle": 0.0,
+    "fallbackTessParamMinEdgeLength": 0.0,
+    "fallbackTessParamTrimSuppress": false,
+    "flatten": false,
+    "progressLogging": true,
+    "bConvertHidden": false,
+    "iUpAxis": 0,
+    "sOptimizeConfig": ""
+}

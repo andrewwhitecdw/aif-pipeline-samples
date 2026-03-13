@@ -1,0 +1,39 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+.cursor/*
+!.cursor/rules/
+.cursor/rules/docs-formatting.mdc
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local config (user-specific)
+.aif-pipeline.yaml
+
+tmp/
+
+# Generated test output
+oav/example_output/
+
+# Generated intermediate file from Kit Scene Optimizer extraction
+so_operations.json

@@ -1,0 +1,479 @@
+#usda 1.0
+(
+    defaultPrim = "EXLS1"
+)
+
+over "EXLS1"
+{
+    custom float aif:core:accessibilityRequirement = 1500 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Service clearance in mm [AIF-MANAGED]"
+    )
+    custom string aif:core:assetClass = "UPS" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Class of AI Factory Equipment [AIF-MANAGED]"
+    )
+    custom string aif:core:assetCreationDate = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Creation Date of Revision of Asset ISO 8601 format (YYYY-MM-DD) [AIF-MANAGED]"
+    )
+    custom string aif:core:assetDescription = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Human Readable Description of Asset [AIF-MANAGED]"
+    )
+    custom string aif:core:assetValidatorVersion = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Asset Validator version [AIF-MANAGED]"
+    )
+    custom string aif:core:assetVersion = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Design Revision of Digital Twin Asset [AIF-MANAGED]"
+    )
+    custom string aif:core:connectsToModelDocumentation = "https://www.vertiv.com/en-in/products-catalog/critical-power/uninterruptible-power-supplies-ups/liebert-exl-s1-1000-1200kvakw/" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Url to online documentation [AIF-MANAGED]"
+    )
+    custom float aif:core:depth = 914 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment depth in mm [AIF-MANAGED]"
+    )
+    custom float aif:core:height = 2009 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment height in mm [AIF-MANAGED]"
+    )
+    custom float aif:core:installationClearance = 2000 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Installation Clearance in mm [AIF-MANAGED]"
+    )
+    custom string aif:core:manufacturer = "Vertiv" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment manufacturer name [AIF-MANAGED]"
+    )
+    custom string aif:core:modelNumber = "Liebert EXL S1" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment model number [AIF-MANAGED]"
+    )
+    custom vector3f aif:core:overallGeometryDimensions = (2654, 914, 2009) (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Overall Geometry (WxDxH) (metric) [AIF-MANAGED]"
+    )
+    custom string aif:core:sceneOptimizerVersion = "" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Scene Optimizer version [AIF-MANAGED]"
+    )
+    custom float aif:core:weight = 2117 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment weight in kilograms [AIF-MANAGED]"
+    )
+    custom float aif:core:width = 2654 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Equipment width in mm [AIF-MANAGED]"
+    )
+    custom float aif:spec:batteryFloatVoltage = 540 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Battery Float Voltage [AIF-MANAGED]"
+    )
+    custom string aif:spec:batteryType = "Lithium ion, VRLA" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Battery Type [AIF-MANAGED]"
+    )
+    custom string aif:spec:cardCompatibility = "IS-UNITY-DP, IS-485EXI" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Card Compatibility [AIF-MANAGED]"
+    )
+    custom string aif:spec:color = "Black, RAL 7021" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Color [AIF-MANAGED]"
+    )
+    custom float aif:spec:communicationOptions = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Communication Options [AIF-MANAGED]"
+    )
+    custom float aif:spec:dcRippleVoltage = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "DC Ripple at Float Voltage [AIF-MANAGED]"
+    )
+    custom float aif:spec:electricalCurrent = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Current [AIF-MANAGED]"
+    )
+    custom float aif:spec:electricalInputFrequency = 60 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Input Frequency in HZ [AIF-MANAGED]"
+    )
+    custom int aif:spec:electricalInputPhase = 3 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Input Phase [AIF-MANAGED]"
+    )
+    custom float aif:spec:electricalInputVoltage = 480 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Nominal Voltage in V [AIF-MANAGED]"
+    )
+    custom float aif:spec:electricalOutputFrequency = 60 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Output Frequency in HZ [AIF-MANAGED]"
+    )
+    custom int aif:spec:electricalOutputPhase = 3 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Output Phase [AIF-MANAGED]"
+    )
+    custom float aif:spec:electricalPowerWalkIn = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Power Walk-in (seconds) [AIF-MANAGED]"
+    )
+    custom float aif:spec:inputCurrentDistortion = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Input Current Distortion (THDi) at Nominal Voltage at Full Load [AIF-MANAGED]"
+    )
+    custom float aif:spec:inputPowerFactor = 0.99 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Electrical Power Factor [AIF-MANAGED]"
+    )
+    custom float aif:spec:loadPowerFactor = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Load Power Factor Supported (Without Derating) [AIF-MANAGED]"
+    )
+    custom string aif:spec:nominalBatteryBus = "480 V" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Nominal Battery Bus [AIF-MANAGED]"
+    )
+    custom float aif:spec:operatingAltitude = 1005.84 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Operating Altitude without derating [AIF-MANAGED]"
+    )
+    custom float aif:spec:operatingTemperature = 273.15 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Operating Temperature in degC [AIF-MANAGED]"
+    )
+    custom float aif:spec:outputActivePower = 1200 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Output Active Power at 104degF (kW) [AIF-MANAGED]"
+    )
+    custom float aif:spec:outputThdNominalVoltage = 1.5 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Output THD at Nominal Voltage at RMS value [AIF-MANAGED]"
+    )
+    custom float aif:spec:outputThdNominalVoltageWithNonLinearLoad = 5 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Output THD at Nominal Voltage including a 100kVA Non Linear Load per IEC 6204 at RMS value [AIF-MANAGED]"
+    )
+    custom float aif:spec:outputVoltage = 480 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Output Voltage [AIF-MANAGED]"
+    )
+    custom float aif:spec:overloadAtNominalVoltage = 110 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Overload at Nominal Voltage and 77degF (25degC) [AIF-MANAGED]"
+    )
+    custom string aif:spec:protocolsAvailable = "MODBUS-IP, MODBUS-485, BACNET-IP, BACNET-MSTP, SNMP, HTTP, LIFE Services" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Protocols Available [AIF-MANAGED]"
+    )
+    custom float aif:spec:relativeHumidity = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Relative Humidity non-condensing [AIF-MANAGED]"
+    )
+    custom float aif:spec:temperatureCompensatedBatteryCharging = 0 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Temperature Compensated Battery Charging [AIF-MANAGED]"
+    )
+    custom string aif:spec:transientRecoveryLoad = "4%" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Translent Recovery 100 Load Step [AIF-MANAGED]"
+    )
+    custom string aif:spec:upsEnclosureClass = "IP 20" (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "UPS Enclosure Class with and without front door open [AIF-MANAGED]"
+    )
+    custom float aif:spec:upsRating = 1200 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "UPS Rating in KW [AIF-MANAGED]"
+    )
+    custom float aif:spec:voltageDisplacement = 120 (
+        customData = {
+            dictionary omni = {
+                dictionary kit = {
+                    bool locked = 1
+                }
+            }
+        }
+        doc = "Voltage Displacement [AIF-MANAGED]"
+    )
+}
+
