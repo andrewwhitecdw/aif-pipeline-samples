@@ -901,17 +901,10 @@ async def convert_single_file(input_file, output_file, spec_path, timeout=DEFAUL
     
     # If output is a directory, construct the output file path using input base name
     if output_path.is_dir() or (not output_path.suffix):
-        # Get the CAD extension from input file
-        cad_ext = get_cad_extension(input_path)
-        # Build output filename: base_name + cad_ext + .usdc
-        input_stem = input_path.stem
-        # Remove trailing version numbers if present (e.g., .1, .123)
-        if input_stem.split('.')[-1].isdigit():
-            input_stem = '.'.join(input_stem.split('.')[:-1])
-        output_filename = f"{input_stem}{cad_ext}.usdc"
-        output_path = output_path / output_filename
+        # get_output_path handles versioned CAD files (e.g., file.prt.1 -> file.prt.usdc)
+        output_path = get_output_path(input_path, input_path.parent, output_path)
         output_file = str(output_path)
-        print(f"Output is a directory, using filename: {output_filename}")
+        print(f"Output is a directory, using filename: {output_path.name}")
     
     # Create output directory if needed
     ensure_output_dir(output_file)
