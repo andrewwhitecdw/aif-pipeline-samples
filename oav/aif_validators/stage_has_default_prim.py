@@ -4,18 +4,17 @@
 Stage Has Default Prim Checker - AIF Category Registration
 ==========================================================
 
-Re-registers the existing DefaultPrimChecker from omni.asset_validator under the AIF category.
-This avoids code duplication while making the rule available in AIF validation workflows.
+Registers an AIF-category version of the existing DefaultPrimChecker from omni.asset_validator.
+Subclassing avoids code duplication and keeps the original Layout-category rule registered.
 
 A default prim is required for proper asset composition and referencing.
 """
 
-from omni.asset_validator import DefaultPrimChecker, CategoryRuleRegistry
+from omni.asset_validator import DefaultPrimChecker, register_rule
 
-# Re-register the existing DefaultPrimChecker under the AIF category
-# This uses the same implementation as the Layout category version
-_registry = CategoryRuleRegistry()
-_registry.add("AIF", DefaultPrimChecker)
 
-# Export for documentation purposes
-AIFStageHasDefaultPrimChecker = DefaultPrimChecker
+@register_rule("AIF")
+class AIFStageHasDefaultPrimChecker(DefaultPrimChecker):
+    """
+    DefaultPrimChecker variant registered under the AIF category.
+    """

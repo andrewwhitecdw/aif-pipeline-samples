@@ -4,15 +4,17 @@
 Mesh Topology Checker - AIF Category Registration
 =================================================
 
-Re-registers the existing ValidateTopologyChecker from omni.asset_validator under the AIF category.
-This avoids code duplication while making the rule available in AIF validation workflows.
+Registers an AIF-category version of the existing ValidateTopologyChecker from omni.asset_validator.
+Subclassing avoids code duplication and keeps the original Geometry-category rule registered.
 
 Validates mesh topology on all time samples.
 """
 
-from omni.asset_validator import ValidateTopologyChecker, CategoryRuleRegistry
+from omni.asset_validator import ValidateTopologyChecker, register_rule
 
-# Re-register the existing ValidateTopologyChecker under the AIF category
-# This uses the same implementation as the Geometry category version
-_registry = CategoryRuleRegistry()
-_registry.add("AIF", ValidateTopologyChecker)
+
+@register_rule("AIF")
+class AIFMeshTopologyChecker(ValidateTopologyChecker):
+    """
+    ValidateTopologyChecker variant registered under the AIF category.
+    """

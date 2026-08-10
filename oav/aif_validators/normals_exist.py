@@ -4,15 +4,17 @@
 Normals Exist Checker - AIF Category Registration
 =================================================
 
-Re-registers the existing NormalsExistChecker from omni.asset_validator under the AIF category.
-This avoids code duplication while making the rule available in AIF validation workflows.
+Registers an AIF-category version of the existing NormalsExistChecker from omni.asset_validator.
+Subclassing avoids code duplication and keeps the original Geometry-category rule registered.
 
 Validates that meshes have normals (unless subdivision scheme is set).
 """
 
-from omni.asset_validator import NormalsExistChecker, CategoryRuleRegistry
+from omni.asset_validator import NormalsExistChecker, register_rule
 
-# Re-register the existing NormalsExistChecker under the AIF category
-# This uses the same implementation as the Geometry category version
-_registry = CategoryRuleRegistry()
-_registry.add("AIF", NormalsExistChecker)
+
+@register_rule("AIF")
+class AIFNormalsExistChecker(NormalsExistChecker):
+    """
+    NormalsExistChecker variant registered under the AIF category.
+    """

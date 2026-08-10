@@ -4,15 +4,17 @@
 UsdGeom Extent Checker - AIF Category Registration
 ==================================================
 
-Re-registers the existing ExtentsChecker from omni.asset_validator under the AIF category.
-This avoids code duplication while making the rule available in AIF validation workflows.
+Registers an AIF-category version of the existing ExtentsChecker from omni.asset_validator.
+Subclassing avoids code duplication and keeps the original Basic-category rule registered.
 
 Validates that boundable prims have the extent attribute with correct values.
 """
 
-from omni.asset_validator import ExtentsChecker, CategoryRuleRegistry
+from omni.asset_validator import ExtentsChecker, register_rule
 
-# Re-register the existing ExtentsChecker under the AIF category
-# This uses the same implementation as the Basic category version
-_registry = CategoryRuleRegistry()
-_registry.add("AIF", ExtentsChecker)
+
+@register_rule("AIF")
+class AIFUsdGeomExtentChecker(ExtentsChecker):
+    """
+    ExtentsChecker variant registered under the AIF category.
+    """
